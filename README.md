@@ -1,4 +1,4 @@
-# Laporan Magang BPS Analisis Sentimen Ekonomi 2026
+# Analisis Sentimen Opini Publik terhadap Sensus Ekonomi 2026 dan Aplikasi Fasih BPS: Studi Perbandingan Jev dan IndoBERT
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
@@ -6,9 +6,10 @@
 [![Live DSS](https://img.shields.io/badge/Live%20DSS-GitHub%20Pages-blueviolet.svg)](https://anwarrohmadi2006.github.io/Lampiran-Magang-BPS/dashboard_web/dss_trendline.html)
 [![Akurasi Uji](https://img.shields.io/badge/Akurasi%20Data%20Uji-0%2C7882-success.svg)](#hasil-evaluasi)
 [![Macro F1](https://img.shields.io/badge/Macro%20F1-0%2C7713-brightgreen.svg)](#hasil-evaluasi)
+[![Cohen's Kappa](https://img.shields.io/badge/Cohen's%20Kappa-0%2C6227%20%7C%200%2C6185-informational.svg)](#hasil-evaluasi)
 [![Lisensi MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Repositori ini memuat seluruh artefak teknis, korpus digital, set data uji acuan manusia (*human gold standard*), catatan kalibrasi *prompt*, skrip pemodelan *deep learning*, visualisasi interpretabilitas (*attention map* & LIME), serta berkas naskah laporan resmi pelaksanaan **Kerja Praktik di Badan Pusat Statistik (BPS) Kabupaten Sukoharjo** oleh **Anwar Rohmadi**.
+Repositori ini memuat seluruh artefak teknis, korpus digital, set data uji acuan manusia (*human gold standard*), catatan kalibrasi *prompt*, skrip pemodelan *deep learning*, evaluasi *Cohen's kappa*, studi perbandingan **TypeSafe AI Jev vs IndoBERT**, visualisasi interpretabilitas (*attention map* & LIME), serta berkas naskah laporan resmi pelaksanaan **Kerja Praktik di Badan Pusat Statistik (BPS) Kabupaten Sukoharjo** oleh **Anwar Rohmadi**.
 
 ---
 
@@ -124,7 +125,7 @@ Lampiran Magang BPS/
 │   ├── lembar_anotasi.html             <- Lembar kerja anotasi interaktif manusia ronde 1
 │   ├── lembar_anotasi_ronde2.html      <- Lembar kerja anotasi interaktif manusia ronde 2
 │   ├── matriks_konfusi.png             <- Visualisasi matriks konfusi model IndoBERT terbaik
-│   ├── kappa_gold.json                 <- Nilai kesepakatan antar-anotator (Cohen's Kappa)
+│   ├── kappa_gold.json                 <- Nilai kesepakatan Cohen's kappa 5 sistem vs gold set & Jev vs IndoBERT
 │   ├── hasil_ablasi.json               <- Catatan numerik enam skenario studi ablasi IndoBERT
 │   └── laporan_ablasi.md               <- Laporan analisis perbandingan enam skenario ablasi
 │
@@ -202,19 +203,31 @@ Dalam rekayasa *weak supervision*, anotasi otomatis tidak dilepas tanpa verifika
 
 Pengujian dilakukan secara objektif pada **data uji manusia tunggal (100 baris acuan berstrata tersamar)** yang belum pernah dilihat oleh sistem selama proses kalibrasi *prompt* maupun pelatihan IndoBERT.
 
-### 1. Perbandingan Kinerja Lima Sistem
+### 1. Perbandingan Kinerja dan Cohen's Kappa Lima Sistem (Data Uji Manusia, $n=85$ Sentimen / $n=100$ Total)
 
-| Sistem Klasifikasi | Akurasi | Macro F1 | Recall Negatif | Recall Netral | Recall Positif |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **Anotator Keputusan Jev (Aturan Terkalibrasi)** | **0,7882** | **0,7713** | 0,891 | **0,613** | **0,875** |
-| **IndoBERT (Pipeline Utama: Gemma-Jev)** | **0,7882** | **0,7700** | **0,913** | 0,581 | **0,875** |
-| IndoBERT (Pipeline Mandiri Jev) | 0,7529 | 0,7387 | **0,957** | 0,419 | **0,875** |
-| LLM Gemma 4 12B (Prompt v2) | 0,7176 | 0,6954 | 0,804 | 0,581 | 0,750 |
-| Model Pembanding DeepSeek | 0,6941 | 0,6682 | 0,848 | 0,452 | 0,750 |
+| Sistem Klasifikasi | Akurasi | Macro F1 | Recall Negatif | Recall Netral | Recall Positif | Cohen's $\kappa$ ($n=85$) | Kategori $\kappa$ |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Anotator Keputusan Jev (Aturan Terkalibrasi)** | **0,7882** | **0,7713** | 0,891 | **0,613** | **0,875** | **0,6227** | **Kuat** |
+| **IndoBERT (Pipeline Utama: Gemma-Jev)** | **0,7882** | **0,7700** | **0,913** | 0,581 | **0,875** | **0,6185** | **Kuat** |
+| IndoBERT (Pipeline Mandiri Jev) | 0,7529 | 0,7387 | **0,957** | 0,419 | **0,875** | 0,5384 | Sedang |
+| LLM Gemma 4 12B (Prompt v2) | 0,7176 | 0,7052 | 0,913 | 0,387 | 0,875 | 0,5234 | Sedang |
+| IndoBERT (Baseline Anotasi Tunggal Gemma) | 0,7294 | 0,6910 | 0,913 | 0,419 | 0,875 | 0,5108 | Sedang |
 
-> **Uji Signifikansi Statistik McNemar**: Perbandingan berpasangan antara IndoBERT pipeline utama dan pipeline mandiri Jev menghasilkan nilai $p = 0,5811$ ($> 0,05$), membuktikan kedua jalur mencapai performa statistik yang setara, dengan pipeline utama unggul pada daya tangkap kelas netral (0,581 vs 0,419).
+> **Perbandingan Langsung Jev vs IndoBERT**: Keduanya meraih akurasi identik (**0,7882**) dengan uji McNemar 7 lawan 7 ($p = 1,0000$) dan kesepakatan langsung **$\kappa = 0,6703$** ($p_o = 82,35\%$, kategori kuat). **Jev** digunakan sebagai anotator hulu bebas halusinasi yang mengangkat *recall* netral dari 0,387 (Gemma) menjadi 0,613 sehingga mendongkrak kualitas data latih IndoBERT; sementara **IndoBERT** dipertahankan sebagai model produksi utama BPS karena bersifat *open-weight* (dapat dipasang mandiri/*on-premise* menjaga privasi data), lebih sensitif pada keluhan (*recall* negatif **0,913** vs 0,891), dan mendukung keterjelasan penuh melalui Peta Atensi & LIME.
+>
+> **Uji Signifikansi Pipeline Utama vs Mandiri Jev**: Nilai $p = 0,5811$ ($> 0,05$), membuktikan kedua jalur setara secara statistik dengan keunggulan *recall* netral pada pipeline utama (0,581 vs 0,419).
 
-### 2. Metrik Rinci per Kelas Model IndoBERT Terbaik
+### 2. Insight Substantif Lintas Platform & Dinamika Temporal ($n=5.808$ Opini)
+
+| Platform Digital | Total Opini | Negatif | Positif | Netral | Aktor Dominan & Isu Utama |
+|---|:---:|:---:|:---:|:---:|---|
+| **YouTube** | 4.362 | 2.890 (66,3%) | 1.080 (24,8%) | 392 (9,0%) | Masyarakat umum/responden: skeptisisme manfaat (34,7%), dinamika bansos (14,4%), hoaks (11,6%), pajak (9,1%). |
+| **Google Play Store** | 1.295 | 988 (76,3%) | 222 (17,1%) | 85 (6,6%) | Petugas lapangan (PPL/PML): **92,3%** (1.195 baris) keluhan teknis aplikasi FASIH (rata-rata rating 2,46; 120 ulasan bintang 5 berisi keluhan). |
+| **Threads** | 151 | 100 (66,2%) | 13 (8,6%) | 38 (25,2%) | Petugas mitra & warganet: dinamika lapangan & penolakan warga (29,8%), skeptisisme (14,6%), kendala FASIH (13,2%). |
+
+- **Siklus Temporal Dua Mingguan (15 Juni – 14 September 2026)**: Jendela edukasi awal 15–21 Jun (negatif 48,5%, netral 23,7%) $\to$ lonjakan galat awal FASIH 22 Jun–5 Jul (negatif **78,9%**) $\to$ puncak volume nasional 6–19 Jul (**2.858 opini** / 49,2% korpus, negatif 72,3% dipicu isu pajak/bansos YouTube) $\to$ pemulihan terbaik 17–30 Agu saat sosialisasi intensif (negatif turun 58,8%, positif puncak **35,6%**) $\to$ lonjakan akhir 31 Agu–14 Sep (negatif **75,9%**) akibat kelelahan & honor mitra.
+
+### 3. Metrik Rinci per Kelas Model IndoBERT Terbaik
 
 | Kelas Sentimen | Presisi | Recall | F1-Score | Jumlah Dukungan (*Support*) |
 |---|:---:|:---:|:---:|:---:|
@@ -350,7 +363,7 @@ python skrip/periksa_laporan.py --laporan laporan/Laporan_KP_Analisis_Sentimen_S
 
 ## 📚 Standar Sitasi & Daftar Pustaka
 
-Seluruh 37 acuan pada Daftar Pustaka diterbitkan secara ketat pada rentang tahun **2022 sampai 2026**, mengikuti format APA edisi ketujuh, dan bersesuaian satu banding satu (*exact match*) dengan seluruh sitasi dalam teks laporan.
+Seluruh 41 acuan pada Daftar Pustaka diterbitkan secara ketat pada rentang tahun **2022 sampai 2026**, mengikuti format APA edisi ketujuh, dan bersesuaian satu banding satu (*exact match*) dengan seluruh sitasi dalam teks laporan.
 
 ---
 

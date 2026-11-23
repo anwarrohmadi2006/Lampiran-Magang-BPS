@@ -1,7 +1,959 @@
 {
-  "dihitung": "2026-09-20 06:14:35 +0700",
-  "catatan": "Cohen's kappa tidak mengoreksi ketidakseimbangan kelas sepihak, sehingga tafsirnya harus dibaca bersama sebaran labelnya.",
-  "pasangan": [
+  "dihitung": "2026-11-23 14:26:54 +0700",
+  "catatan": "Cohen's kappa dihitung pada dua sudut pandang: seluruh 100 baris data uji kanonik (termasuk 15 baris tidak relevan) dan khusus 85 baris kelas sentimen. Data uji manusia kanonik (gold_uji.csv) dinilai secara tersamar oleh penilai tunggal berdasarkan pedoman baku lima kelas, sehingga Kappa di sini mengukur reliabilitas kesepakatan sistem terhadap gold set manusia serta kesepakatan langsung Jev vs IndoBERT, bukan inter-annotator agreement antar dua penilai manusia.",
+  "pasangan_kanonik": [
+    {
+      "semua_kelas": {
+        "n": 100,
+        "kesepakatan": 0.67,
+        "kappa": 0.4748,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif",
+          "tidak_relevan"
+        ],
+        "matriks": [
+          [
+            41,
+            9,
+            1,
+            7
+          ],
+          [
+            5,
+            19,
+            0,
+            7
+          ],
+          [
+            0,
+            3,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "sebaran_a": {
+          "positif": 11,
+          "negatif": 58,
+          "netral": 31
+        },
+        "sebaran_b": {
+          "positif": 8,
+          "negatif": 46,
+          "tidak_relevan": 15,
+          "netral": 31
+        }
+      },
+      "sentimen": {
+        "n": 85,
+        "kesepakatan": 0.7882,
+        "kappa": 0.6227,
+        "tafsir": "kuat",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif"
+        ],
+        "matriks": [
+          [
+            41,
+            9,
+            1
+          ],
+          [
+            5,
+            19,
+            0
+          ],
+          [
+            0,
+            3,
+            7
+          ]
+        ]
+      },
+      "relevansi": {
+        "n": 100,
+        "kesepakatan": 0.85,
+        "kappa": 0.0,
+        "tafsir": "sedikit",
+        "presisi": 1.0,
+        "recall": 0.85
+      },
+      "beda_terbanyak": [
+        {
+          "a": "negatif",
+          "b": "netral",
+          "jumlah": 9
+        },
+        {
+          "a": "negatif",
+          "b": "tidak_relevan",
+          "jumlah": 7
+        },
+        {
+          "a": "netral",
+          "b": "tidak_relevan",
+          "jumlah": 7
+        },
+        {
+          "a": "netral",
+          "b": "negatif",
+          "jumlah": 5
+        },
+        {
+          "a": "positif",
+          "b": "netral",
+          "jumlah": 3
+        },
+        {
+          "a": "positif",
+          "b": "tidak_relevan",
+          "jumlah": 1
+        },
+        {
+          "a": "negatif",
+          "b": "positif",
+          "jumlah": 1
+        }
+      ],
+      "id": "jev_vs_gold_uji",
+      "nama": "Anotator Keputusan Jev (v4b) terhadap Gold Set Manusia (Ronde 3)",
+      "catatan": "Evaluasi kanonik pada 100 baris data uji manusia tunggal (85 baris kelas sentimen).",
+      "a": {
+        "berkas": "final/prediksi_uji_jev_v4b.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "b": {
+        "berkas": "final/gold_uji.csv",
+        "kolom": "label_manusia",
+        "baris": 100
+      },
+      "irisan": 100
+    },
+    {
+      "semua_kelas": {
+        "n": 100,
+        "kesepakatan": 0.67,
+        "kappa": 0.4767,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif",
+          "tidak_relevan"
+        ],
+        "matriks": [
+          [
+            42,
+            11,
+            1,
+            4
+          ],
+          [
+            3,
+            18,
+            0,
+            9
+          ],
+          [
+            1,
+            2,
+            7,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "sebaran_a": {
+          "positif": 12,
+          "negatif": 58,
+          "netral": 30
+        },
+        "sebaran_b": {
+          "positif": 8,
+          "negatif": 46,
+          "tidak_relevan": 15,
+          "netral": 31
+        }
+      },
+      "sentimen": {
+        "n": 85,
+        "kesepakatan": 0.7882,
+        "kappa": 0.6185,
+        "tafsir": "kuat",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif"
+        ],
+        "matriks": [
+          [
+            42,
+            11,
+            1
+          ],
+          [
+            3,
+            18,
+            0
+          ],
+          [
+            1,
+            2,
+            7
+          ]
+        ]
+      },
+      "relevansi": {
+        "n": 100,
+        "kesepakatan": 0.85,
+        "kappa": 0.0,
+        "tafsir": "sedikit",
+        "presisi": 1.0,
+        "recall": 0.85
+      },
+      "beda_terbanyak": [
+        {
+          "a": "negatif",
+          "b": "netral",
+          "jumlah": 11
+        },
+        {
+          "a": "netral",
+          "b": "tidak_relevan",
+          "jumlah": 9
+        },
+        {
+          "a": "negatif",
+          "b": "tidak_relevan",
+          "jumlah": 4
+        },
+        {
+          "a": "netral",
+          "b": "negatif",
+          "jumlah": 3
+        },
+        {
+          "a": "positif",
+          "b": "tidak_relevan",
+          "jumlah": 2
+        },
+        {
+          "a": "positif",
+          "b": "netral",
+          "jumlah": 2
+        },
+        {
+          "a": "negatif",
+          "b": "positif",
+          "jumlah": 1
+        },
+        {
+          "a": "positif",
+          "b": "negatif",
+          "jumlah": 1
+        }
+      ],
+      "id": "indobert_jev_vs_gold_uji",
+      "nama": "IndoBERT (Pipeline Utama Gemma-Jev) terhadap Gold Set Manusia (Ronde 3)",
+      "catatan": "Evaluasi kanonik model produksi IndoBERT R-Drop pada 100 baris data uji manusia (85 sentimen).",
+      "a": {
+        "berkas": "final/prediksi_uji_indobert_jev.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "b": {
+        "berkas": "final/gold_uji.csv",
+        "kolom": "label_manusia",
+        "baris": 100
+      },
+      "irisan": 100
+    },
+    {
+      "semua_kelas": {
+        "n": 100,
+        "kesepakatan": 0.64,
+        "kappa": 0.413,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif",
+          "tidak_relevan"
+        ],
+        "matriks": [
+          [
+            44,
+            17,
+            1,
+            6
+          ],
+          [
+            1,
+            13,
+            0,
+            7
+          ],
+          [
+            1,
+            1,
+            7,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "sebaran_a": {
+          "positif": 11,
+          "negatif": 68,
+          "netral": 21
+        },
+        "sebaran_b": {
+          "positif": 8,
+          "negatif": 46,
+          "tidak_relevan": 15,
+          "netral": 31
+        }
+      },
+      "sentimen": {
+        "n": 85,
+        "kesepakatan": 0.7529,
+        "kappa": 0.5384,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif"
+        ],
+        "matriks": [
+          [
+            44,
+            17,
+            1
+          ],
+          [
+            1,
+            13,
+            0
+          ],
+          [
+            1,
+            1,
+            7
+          ]
+        ]
+      },
+      "relevansi": {
+        "n": 100,
+        "kesepakatan": 0.85,
+        "kappa": 0.0,
+        "tafsir": "sedikit",
+        "presisi": 1.0,
+        "recall": 0.85
+      },
+      "beda_terbanyak": [
+        {
+          "a": "negatif",
+          "b": "netral",
+          "jumlah": 17
+        },
+        {
+          "a": "netral",
+          "b": "tidak_relevan",
+          "jumlah": 7
+        },
+        {
+          "a": "negatif",
+          "b": "tidak_relevan",
+          "jumlah": 6
+        },
+        {
+          "a": "positif",
+          "b": "tidak_relevan",
+          "jumlah": 2
+        },
+        {
+          "a": "positif",
+          "b": "negatif",
+          "jumlah": 1
+        },
+        {
+          "a": "positif",
+          "b": "netral",
+          "jumlah": 1
+        },
+        {
+          "a": "negatif",
+          "b": "positif",
+          "jumlah": 1
+        },
+        {
+          "a": "netral",
+          "b": "negatif",
+          "jumlah": 1
+        }
+      ],
+      "id": "indobert_jevlangsung_vs_gold_uji",
+      "nama": "IndoBERT (Pipeline Mandiri Jev) terhadap Gold Set Manusia (Ronde 3)",
+      "catatan": "Evaluasi varian pembanding IndoBERT yang dilatih dengan pemilahan mandiri Jev (p >= 0,20).",
+      "a": {
+        "berkas": "final/prediksi_uji_indobert_jevlangsung.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "b": {
+        "berkas": "final/gold_uji.csv",
+        "kolom": "label_manusia",
+        "baris": 100
+      },
+      "irisan": 100
+    },
+    {
+      "semua_kelas": {
+        "n": 100,
+        "kesepakatan": 0.62,
+        "kappa": 0.4108,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif",
+          "tidak_relevan"
+        ],
+        "matriks": [
+          [
+            42,
+            10,
+            0,
+            5
+          ],
+          [
+            3,
+            12,
+            0,
+            8
+          ],
+          [
+            0,
+            4,
+            7,
+            1
+          ],
+          [
+            1,
+            5,
+            1,
+            1
+          ]
+        ],
+        "sebaran_a": {
+          "positif": 12,
+          "negatif": 57,
+          "netral": 23,
+          "tidak_relevan": 8
+        },
+        "sebaran_b": {
+          "positif": 8,
+          "negatif": 46,
+          "tidak_relevan": 15,
+          "netral": 31
+        }
+      },
+      "sentimen": {
+        "n": 85,
+        "kesepakatan": 0.7176,
+        "kappa": 0.5234,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif",
+          "tidak_relevan"
+        ],
+        "matriks": [
+          [
+            42,
+            10,
+            0,
+            0
+          ],
+          [
+            3,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            7,
+            0
+          ],
+          [
+            1,
+            5,
+            1,
+            0
+          ]
+        ]
+      },
+      "relevansi": {
+        "n": 100,
+        "kesepakatan": 0.79,
+        "kappa": -0.0194,
+        "tafsir": "lebih buruk daripada kebetulan",
+        "presisi": 0.9176,
+        "recall": 0.8478
+      },
+      "beda_terbanyak": [
+        {
+          "a": "negatif",
+          "b": "netral",
+          "jumlah": 10
+        },
+        {
+          "a": "netral",
+          "b": "tidak_relevan",
+          "jumlah": 8
+        },
+        {
+          "a": "tidak_relevan",
+          "b": "netral",
+          "jumlah": 5
+        },
+        {
+          "a": "negatif",
+          "b": "tidak_relevan",
+          "jumlah": 5
+        },
+        {
+          "a": "positif",
+          "b": "netral",
+          "jumlah": 4
+        },
+        {
+          "a": "netral",
+          "b": "negatif",
+          "jumlah": 3
+        },
+        {
+          "a": "positif",
+          "b": "tidak_relevan",
+          "jumlah": 1
+        },
+        {
+          "a": "tidak_relevan",
+          "b": "positif",
+          "jumlah": 1
+        }
+      ],
+      "id": "gemma_v2_vs_gold_uji",
+      "nama": "Anotator LLM Gemma (Prompt v2) terhadap Gold Set Manusia (Ronde 3)",
+      "catatan": "Evaluasi baseline anotator LLM generatif Gemma 4 12B pada data uji manusia kanonik.",
+      "a": {
+        "berkas": "final/prediksi_uji_prompt_v2.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "b": {
+        "berkas": "final/gold_uji.csv",
+        "kolom": "label_manusia",
+        "baris": 100
+      },
+      "irisan": 100
+    },
+    {
+      "semua_kelas": {
+        "n": 100,
+        "kesepakatan": 0.62,
+        "kappa": 0.3895,
+        "tafsir": "cukup",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif",
+          "tidak_relevan"
+        ],
+        "matriks": [
+          [
+            42,
+            15,
+            1,
+            7
+          ],
+          [
+            2,
+            13,
+            0,
+            7
+          ],
+          [
+            2,
+            3,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "sebaran_a": {
+          "positif": 13,
+          "negatif": 65,
+          "netral": 22
+        },
+        "sebaran_b": {
+          "positif": 8,
+          "negatif": 46,
+          "tidak_relevan": 15,
+          "netral": 31
+        }
+      },
+      "sentimen": {
+        "n": 85,
+        "kesepakatan": 0.7294,
+        "kappa": 0.5108,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif"
+        ],
+        "matriks": [
+          [
+            42,
+            15,
+            1
+          ],
+          [
+            2,
+            13,
+            0
+          ],
+          [
+            2,
+            3,
+            7
+          ]
+        ]
+      },
+      "relevansi": {
+        "n": 100,
+        "kesepakatan": 0.85,
+        "kappa": 0.0,
+        "tafsir": "sedikit",
+        "presisi": 1.0,
+        "recall": 0.85
+      },
+      "beda_terbanyak": [
+        {
+          "a": "negatif",
+          "b": "netral",
+          "jumlah": 15
+        },
+        {
+          "a": "netral",
+          "b": "tidak_relevan",
+          "jumlah": 7
+        },
+        {
+          "a": "negatif",
+          "b": "tidak_relevan",
+          "jumlah": 7
+        },
+        {
+          "a": "positif",
+          "b": "netral",
+          "jumlah": 3
+        },
+        {
+          "a": "positif",
+          "b": "negatif",
+          "jumlah": 2
+        },
+        {
+          "a": "netral",
+          "b": "negatif",
+          "jumlah": 2
+        },
+        {
+          "a": "positif",
+          "b": "tidak_relevan",
+          "jumlah": 1
+        },
+        {
+          "a": "negatif",
+          "b": "positif",
+          "jumlah": 1
+        }
+      ],
+      "id": "indobert_gemma_vs_gold_uji",
+      "nama": "IndoBERT (Baseline Anotasi Tunggal Gemma) terhadap Gold Set Manusia (Ronde 3)",
+      "catatan": "Evaluasi baseline IndoBERT yang dilatih pada label awal Gemma tanpa penyegaran Jev.",
+      "a": {
+        "berkas": "final/prediksi_uji_indobert_gemma.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "b": {
+        "berkas": "final/gold_uji.csv",
+        "kolom": "label_manusia",
+        "baris": 100
+      },
+      "irisan": 100
+    },
+    {
+      "semua_kelas": {
+        "n": 100,
+        "kesepakatan": 0.81,
+        "kappa": 0.6591,
+        "tafsir": "kuat",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif"
+        ],
+        "matriks": [
+          [
+            50,
+            6,
+            2
+          ],
+          [
+            8,
+            22,
+            1
+          ],
+          [
+            0,
+            2,
+            9
+          ]
+        ],
+        "sebaran_a": {
+          "positif": 11,
+          "negatif": 58,
+          "netral": 31
+        },
+        "sebaran_b": {
+          "positif": 12,
+          "negatif": 58,
+          "netral": 30
+        }
+      },
+      "sentimen": {
+        "n": 85,
+        "kesepakatan": 0.8235,
+        "kappa": 0.6703,
+        "tafsir": "kuat",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif"
+        ],
+        "matriks": [
+          [
+            46,
+            3,
+            2
+          ],
+          [
+            8,
+            16,
+            0
+          ],
+          [
+            0,
+            2,
+            8
+          ]
+        ]
+      },
+      "relevansi": {
+        "n": 100,
+        "kesepakatan": 1.0,
+        "kappa": 1.0,
+        "tafsir": "hampir sempurna",
+        "presisi": 1.0,
+        "recall": 1.0
+      },
+      "beda_terbanyak": [
+        {
+          "a": "netral",
+          "b": "negatif",
+          "jumlah": 8
+        },
+        {
+          "a": "negatif",
+          "b": "netral",
+          "jumlah": 6
+        },
+        {
+          "a": "negatif",
+          "b": "positif",
+          "jumlah": 2
+        },
+        {
+          "a": "positif",
+          "b": "netral",
+          "jumlah": 2
+        },
+        {
+          "a": "netral",
+          "b": "positif",
+          "jumlah": 1
+        }
+      ],
+      "id": "jev_vs_indobert_utama",
+      "nama": "Perbandingan Langsung Jev (v4b) terhadap IndoBERT (Pipeline Utama Gemma-Jev)",
+      "catatan": "Mengukur tingkat kesepakatan langsung (teacher-student fidelity) antara Jev dan IndoBERT pada 100 baris uji (85 sentimen).",
+      "a": {
+        "berkas": "final/prediksi_uji_jev_v4b.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "b": {
+        "berkas": "final/prediksi_uji_indobert_jev.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "irisan": 100
+    },
+    {
+      "semua_kelas": {
+        "n": 100,
+        "kesepakatan": 0.78,
+        "kappa": 0.5836,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif"
+        ],
+        "matriks": [
+          [
+            53,
+            3,
+            2
+          ],
+          [
+            15,
+            16,
+            0
+          ],
+          [
+            0,
+            2,
+            9
+          ]
+        ],
+        "sebaran_a": {
+          "positif": 11,
+          "negatif": 58,
+          "netral": 31
+        },
+        "sebaran_b": {
+          "positif": 11,
+          "negatif": 68,
+          "netral": 21
+        }
+      },
+      "sentimen": {
+        "n": 85,
+        "kesepakatan": 0.8,
+        "kappa": 0.6027,
+        "tafsir": "sedang",
+        "kelas": [
+          "negatif",
+          "netral",
+          "positif"
+        ],
+        "matriks": [
+          [
+            49,
+            1,
+            1
+          ],
+          [
+            13,
+            11,
+            0
+          ],
+          [
+            0,
+            2,
+            8
+          ]
+        ]
+      },
+      "relevansi": {
+        "n": 100,
+        "kesepakatan": 1.0,
+        "kappa": 1.0,
+        "tafsir": "hampir sempurna",
+        "presisi": 1.0,
+        "recall": 1.0
+      },
+      "beda_terbanyak": [
+        {
+          "a": "netral",
+          "b": "negatif",
+          "jumlah": 15
+        },
+        {
+          "a": "negatif",
+          "b": "netral",
+          "jumlah": 3
+        },
+        {
+          "a": "negatif",
+          "b": "positif",
+          "jumlah": 2
+        },
+        {
+          "a": "positif",
+          "b": "netral",
+          "jumlah": 2
+        }
+      ],
+      "id": "jev_vs_indobert_mandiri",
+      "nama": "Perbandingan Langsung Jev (v4b) terhadap IndoBERT (Pipeline Mandiri Jev)",
+      "catatan": "Kesepakatan langsung antara Jev dan IndoBERT pipeline mandiri Jev.",
+      "a": {
+        "berkas": "final/prediksi_uji_jev_v4b.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "b": {
+        "berkas": "final/prediksi_uji_indobert_jevlangsung.csv",
+        "kolom": "label",
+        "baris": 100
+      },
+      "irisan": 100
+    }
+  ],
+  "pasangan_arsip": [
     {
       "semua_kelas": {
         "n": 100,
@@ -131,299 +1083,11 @@
           "jumlah": 1
         }
       ],
-      "id": "v2_vs_manusia",
-      "nama": "Skema anotasi awal terhadap penilaian manusia",
-      "catatan": "Seratus baris gold ronde pertama yang ditarik berlapis dan tersamar. Pasangan inilah yang menghasilkan akurasi 0,7391.",
+      "id": "arsip_r1_v2_vs_manusia",
+      "nama": "[Arsip Ronde 1] Skema anotasi awal Gemma v2 terhadap penilaian manusia",
+      "catatan": "Arsip kalibrasi ronde pertama (100 baris acak berlapis awal, bukan data uji kanonik laporan).",
       "a": {
         "berkas": "final/prediksi_prompt_v2.csv",
-        "kolom": "label",
-        "baris": 100
-      },
-      "b": {
-        "berkas": "final/gold_manusia.csv",
-        "kolom": "label_manusia",
-        "baris": 100
-      },
-      "irisan": 100
-    },
-    {
-      "semua_kelas": {
-        "n": 100,
-        "kesepakatan": 0.72,
-        "kappa": 0.576,
-        "tafsir": "sedang",
-        "kelas": [
-          "negatif",
-          "netral",
-          "positif",
-          "tidak_relevan"
-        ],
-        "matriks": [
-          [
-            34,
-            6,
-            2,
-            0
-          ],
-          [
-            5,
-            26,
-            3,
-            7
-          ],
-          [
-            0,
-            2,
-            11,
-            0
-          ],
-          [
-            2,
-            1,
-            0,
-            1
-          ]
-        ],
-        "sebaran_a": {
-          "negatif": 42,
-          "positif": 13,
-          "netral": 41,
-          "tidak_relevan": 4
-        },
-        "sebaran_b": {
-          "netral": 35,
-          "positif": 16,
-          "negatif": 41,
-          "tidak_relevan": 8
-        }
-      },
-      "sentimen": {
-        "n": 89,
-        "kesepakatan": 0.7978,
-        "kappa": 0.6743,
-        "tafsir": "kuat",
-        "kelas": [
-          "negatif",
-          "netral",
-          "positif"
-        ],
-        "matriks": [
-          [
-            34,
-            6,
-            2
-          ],
-          [
-            5,
-            26,
-            3
-          ],
-          [
-            0,
-            2,
-            11
-          ]
-        ]
-      },
-      "relevansi": {
-        "n": 100,
-        "kesepakatan": 0.9,
-        "kappa": 0.1197,
-        "tafsir": "sedikit",
-        "presisi": 0.9674,
-        "recall": 0.9271
-      },
-      "beda_terbanyak": [
-        {
-          "a": "netral",
-          "b": "tidak_relevan",
-          "jumlah": 7
-        },
-        {
-          "a": "negatif",
-          "b": "netral",
-          "jumlah": 6
-        },
-        {
-          "a": "netral",
-          "b": "negatif",
-          "jumlah": 5
-        },
-        {
-          "a": "netral",
-          "b": "positif",
-          "jumlah": 3
-        },
-        {
-          "a": "negatif",
-          "b": "positif",
-          "jumlah": 2
-        },
-        {
-          "a": "tidak_relevan",
-          "b": "negatif",
-          "jumlah": 2
-        },
-        {
-          "a": "positif",
-          "b": "netral",
-          "jumlah": 2
-        },
-        {
-          "a": "tidak_relevan",
-          "b": "netral",
-          "jumlah": 1
-        }
-      ],
-      "id": "v4_vs_manusia",
-      "nama": "Skema anotasi perbaikan terhadap penilaian manusia",
-      "catatan": "Kandidat pengganti yang tidak dipakai karena perbedaannya terhadap skema awal belum nyata secara statistik.",
-      "a": {
-        "berkas": "final/prediksi_prompt_v4.csv",
-        "kolom": "label",
-        "baris": 100
-      },
-      "b": {
-        "berkas": "final/gold_manusia.csv",
-        "kolom": "label_manusia",
-        "baris": 100
-      },
-      "irisan": 100
-    },
-    {
-      "semua_kelas": {
-        "n": 100,
-        "kesepakatan": 0.71,
-        "kappa": 0.5596,
-        "tafsir": "sedang",
-        "kelas": [
-          "negatif",
-          "netral",
-          "positif",
-          "tidak_relevan"
-        ],
-        "matriks": [
-          [
-            33,
-            5,
-            2,
-            0
-          ],
-          [
-            6,
-            28,
-            4,
-            7
-          ],
-          [
-            0,
-            1,
-            9,
-            0
-          ],
-          [
-            2,
-            1,
-            1,
-            1
-          ]
-        ],
-        "sebaran_a": {
-          "negatif": 40,
-          "tidak_relevan": 5,
-          "netral": 45,
-          "positif": 10
-        },
-        "sebaran_b": {
-          "netral": 35,
-          "positif": 16,
-          "negatif": 41,
-          "tidak_relevan": 8
-        }
-      },
-      "sentimen": {
-        "n": 88,
-        "kesepakatan": 0.7955,
-        "kappa": 0.666,
-        "tafsir": "kuat",
-        "kelas": [
-          "negatif",
-          "netral",
-          "positif"
-        ],
-        "matriks": [
-          [
-            33,
-            5,
-            2
-          ],
-          [
-            6,
-            28,
-            4
-          ],
-          [
-            0,
-            1,
-            9
-          ]
-        ]
-      },
-      "relevansi": {
-        "n": 100,
-        "kesepakatan": 0.89,
-        "kappa": 0.0984,
-        "tafsir": "sedikit",
-        "presisi": 0.9565,
-        "recall": 0.9263
-      },
-      "beda_terbanyak": [
-        {
-          "a": "netral",
-          "b": "tidak_relevan",
-          "jumlah": 7
-        },
-        {
-          "a": "netral",
-          "b": "negatif",
-          "jumlah": 6
-        },
-        {
-          "a": "negatif",
-          "b": "netral",
-          "jumlah": 5
-        },
-        {
-          "a": "netral",
-          "b": "positif",
-          "jumlah": 4
-        },
-        {
-          "a": "negatif",
-          "b": "positif",
-          "jumlah": 2
-        },
-        {
-          "a": "tidak_relevan",
-          "b": "negatif",
-          "jumlah": 2
-        },
-        {
-          "a": "tidak_relevan",
-          "b": "positif",
-          "jumlah": 1
-        },
-        {
-          "a": "tidak_relevan",
-          "b": "netral",
-          "jumlah": 1
-        }
-      ],
-      "id": "v5_vs_manusia",
-      "nama": "Skema anotasi bernalar terhadap penilaian manusia",
-      "catatan": "Skema yang menuntut penalaran ditulis sebelum sentimen ditetapkan.",
-      "a": {
-        "berkas": "final/prediksi_prompt_v5.csv",
         "kolom": "label",
         "baris": 100
       },
@@ -563,9 +1227,9 @@
           "jumlah": 1
         }
       ],
-      "id": "deepseek_vs_manusia",
-      "nama": "Anotator keluarga lain terhadap penilaian manusia",
-      "catatan": "Pembanding dari keluarga model berbeda, diuji pada gold yang sama.",
+      "id": "arsip_r1_deepseek_vs_manusia",
+      "nama": "[Arsip Ronde 1] Pembanding DeepSeek terhadap penilaian manusia",
+      "catatan": "Arsip pembanding lintas keluarga model pada ronde pertama.",
       "a": {
         "berkas": "final/prediksi_deepseek.csv",
         "kolom": "label",
@@ -675,9 +1339,9 @@
           "jumlah": 1
         }
       ],
-      "id": "model_vs_anotator2",
-      "nama": "Usulan model terhadap penilai kedua pada ronde kedua",
-      "catatan": "Seratus baris ini sengaja ditarik dari keyakinan model terendah, sehingga memang baris tersulit. Angkanya tidak sebanding dengan angka pada seratus baris acak berlapis.",
+      "id": "arsip_r2_model_vs_anotator2",
+      "nama": "[Arsip Ronde 2] Usulan model terhadap penilai kedua pada 100 baris tersulit",
+      "catatan": "Arsip ronde kedua (100 baris dengan keyakinan model terendah; bukan data uji kanonik).",
       "a": {
         "berkas": "final/gold_kandidat_ronde2.csv",
         "kolom": "label_sementara",
@@ -690,6 +1354,5 @@
       },
       "irisan": 100
     }
-  ],
-  "dilewati": []
+  ]
 }

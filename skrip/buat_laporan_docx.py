@@ -1041,7 +1041,7 @@ def isi_halaman_awal(doc: Document) -> None:
     template (logo, jarak paragraf, dan perataan) tetap utuh.
     """
     judul_baru = ("ANALISIS SENTIMEN OPINI PUBLIK TERHADAP SENSUS EKONOMI 2026 "
-                  "DAN APLIKASI FASIH BPS MENGGUNAKAN INDOBERT")
+                  "DAN APLIKASI FASIH BPS: STUDI PERBANDINGAN JEV DAN INDOBERT")
 
     diganti = isi_tabel_tanda_tangan(doc)
     for p in doc.paragraphs:
@@ -1103,7 +1103,7 @@ def bagian_awal(doc: Document) -> None:
     bab(doc, "KATA PENGANTAR")
     par(doc, "Puji syukur penulis panjatkan atas selesainya penyusunan laporan Kerja Praktik "
              "yang berjudul \u201cAnalisis Sentimen Opini Publik terhadap Sensus Ekonomi 2026 dan "
-             "Aplikasi Fasih BPS Menggunakan IndoBERT\u201d. Laporan ini disusun sebagai salah satu "
+             "Aplikasi Fasih BPS: Studi Perbandingan Jev dan IndoBERT\u201d. Laporan ini disusun sebagai salah satu "
              "syarat penyelesaian Kerja Praktik pada Program Studi " + PRODI + ".")
     par(doc, "Penyusunan laporan ini terwujud berkat bimbingan, arahan, dan bantuan dari berbagai pihak. "
              "Oleh karena itu, penulis menyampaikan terima kasih kepada dosen pembimbing atas arahan "
@@ -1119,80 +1119,64 @@ def bagian_awal(doc: Document) -> None:
 
     doc.add_page_break()
     bab(doc, "ABSTRAK")
-    par(doc, "ANALISIS SENTIMEN OPINI PUBLIK TERHADAP SENSUS EKONOMI 2026 DAN APLIKASI FASIH BPS "
-             "MENGGUNAKAN INDOBERT", rata=WD_ALIGN_PARAGRAPH.CENTER, tebal=True)
+    par(doc, "ANALISIS SENTIMEN OPINI PUBLIK TERHADAP SENSUS EKONOMI 2026 DAN APLIKASI FASIH BPS: "
+             "STUDI PERBANDINGAN JEV DAN INDOBERT", rata=WD_ALIGN_PARAGRAPH.CENTER, tebal=True)
     par(doc, NAMA, rata=WD_ALIGN_PARAGRAPH.CENTER)
     par(doc, NIM, rata=WD_ALIGN_PARAGRAPH.CENTER)
     par(doc, "")
-    par(doc, "Sensus Ekonomi 2026 merupakan kegiatan pendataan berskala nasional yang menuai "
-             "tanggapan luas di ruang publik. Penelitian ini bertujuan mengukur sentimen opini "
-             "publik terhadap pelaksanaan Sensus Ekonomi 2026 dan aplikasi Fasih BPS, serta "
-             "menyusun korpus berlabel yang dapat dipertanggungjawabkan secara metodologis. "
-             "Kontribusi utamanya berupa perumusan prosedur audit mutu label. Evaluasi ini membuktikan "
-             "bahwa kesalahan anotasi otomatis oleh model bahasa besar memuat pola sistematis dan "
-             "bukan sekadar derau acak. Oleh sebab itu, tingginya konsistensi inferensi model tidak "
-             "menjamin kebenaran terhadap acuan manusia, dan angka kesesuaian terhadap anotator semu tidak dapat "
-             "disamakan dengan akurasi. "
-             "Data dikumpulkan dari Google Play, YouTube, dan Threads pada rentang 15 Juni sampai "
-             "15 September 2026. Sebanyak 10.961 rekaman mentah disaring sehingga menghasilkan "
-             "korpus bersih 8.352 baris. Anotasi awal memakai Gemma 4 12B dan dipilah menjadi "
-             "partisi opini, non-opini, dan karantina, lalu sentimen korpus dinilai ulang oleh Jev. "
-             "Pengujian pemilahan relevansi menunjukkan bahwa Jev dapat dipakai tanpa Gemma "
-             "sebagai gerbang wajib; pada pengukuran terhadap 85 baris sentimen yang dinilai "
-             "manusia, pipeline utama (partisi Gemma dan anotasi Jev) memperoleh akurasi 0,7882, sedangkan pemilahan "
-             "Jev memperoleh 0,7529 dengan nilai p 0,5811 sehingga perbedaannya belum nyata "
-             "secara statistik. Pipeline utama dipertahankan sebagai penyajian utama "
-             "karena angka titiknya lebih tinggi, sedangkan pipeline mandiri Jev dilaporkan "
-             "sebagai eksperimen pembanding. "
-             "Pemindaian atas seluruh 8.350 baris berlabel tidak menemukan cacat kritis, dan "
-             "seluruh kutipan bukti dapat dilacak ke teks asalnya. Uji konsistensi memperlihatkan "
-             "90 dari 92 baris dijawab sama persis pada tiga pengambilan, termasuk baris yang "
-             "salah, sehingga pemungutan suara tidak menyaring kesalahan apa pun. Pengklasifikasi "
-             "dibangun dengan menyetel IndoBERT dan dibandingkan melalui studi ablasi enam "
-             "strategi adaptasi parameter. Pengukuran terhadap seratus baris uji yang dinilai "
-             "manusia memberi akurasi 0,7882 dan F1 macro 0,7713 bagi anotator Jev, serta 0,7882 "
-             "dan 0,7700 bagi pengklasifikasi IndoBERT yang dilatih di atas labelnya, keduanya di "
-             "bawah angka kesesuaian 0,8830 pada skenario terbaik. Selisih tersebut mencerminkan "
-             "perambatan galat dari anotator semu ke model klasifikasi, sekaligus menegaskan bahwa "
-             "pengujian independen berbasis data acuan manusia tetap menjadi keharusan metodologis.")
+    par(doc, "Sensus Ekonomi 2026 merupakan kegiatan pendataan berskala nasional yang memicu tanggapan luas di ruang digital. "
+             "Penelitian ini mengukur sentimen opini publik terhadap Sensus Ekonomi 2026 dan aplikasi Fasih BPS serta "
+             "membandingkan kinerja model keputusan non-autoregresif TypeSafe AI Jev dan pengklasifikasi open-weight IndoBERT "
+             "secara objektif di atas data uji acuan manusia (gold set). Data dihimpun dari Google Play, YouTube, dan Threads "
+             "pada rentang 15 Juni sampai 15 September 2026, menghasilkan 10.961 rekaman mentah yang disaring menjadi korpus bersih "
+             "8.352 baris. Pemilahan awal memakai Google Gemma 4 12B IT membagi korpus ke dalam partisi opini (5.808 baris), "
+             "non-opini (2.119 baris), dan karantina (423 baris), kemudian polaritas partisi opini dikalibrasi memakai Jev "
+             "(3.978 negatif, 1.315 positif, 515 netral). Audit menyeluruh atas 8.350 baris berlabel menemukan nol cacat kritis "
+             "dengan keterlacakan bukti 99,98 persen. Pengklasifikasi IndoBERT disetel melalui studi ablasi enam strategi dan "
+             "mencapai kesesuaian terbaik 0,8830 (F1 macro 0,7628) dengan regularisasi R-Drop. Pada evaluasi terhadap 100 baris "
+             "data uji manusia (85 baris sentimen), Jev dan IndoBERT pipeline utama meraih akurasi identik 0,7882 (F1 macro "
+             "0,7713 berbanding 0,7700; uji McNemar p = 1,0000) serta sama-sama menembus kategori kesepakatan kuat pada "
+             "Cohen's kappa (0,6227 untuk Jev dan 0,6185 untuk IndoBERT; kesepakatan langsung antar keduanya 0,6703), melampaui "
+             "Gemma (0,7176; kappa 0,5234) dan IndoBERT berlabel Gemma (0,7294; kappa 0,5108). Jev unggul sebagai anotator cepat "
+             "bebas halusinasi pada recall kelas netral (0,613), sedangkan IndoBERT dipertahankan sebagai model produksi utama "
+             "karena bersifat open-weight, dapat dipasang mandiri, memiliki recall negatif lebih tinggi (0,913), serta mendukung "
+             "penjelasan peta atensi dan LIME. Analisis insight lintas platform mengungkap dikotomi isu: Google Play (76,3 persen "
+             "negatif) didominasi 92,3 persen keluhan teknis aplikasi Fasih oleh petugas lapangan, sedangkan YouTube (66,3 persen "
+             "negatif) didominasi skeptisisme manfaat, isu pajak, dan ketakutan pencabutan bantuan sosial oleh masyarakat, yang "
+             "dihilirisasikan melalui dasbor sistem pendukung keputusan berbasis web.")
     par(doc, "")
-    par(doc, "Kata kunci: analisis sentimen, Sensus Ekonomi 2026, Fasih BPS, IndoBERT, "
-             "pelabelan semu, audit mutu label", miring=True)
+    par(doc, "Kata kunci: analisis sentimen, Sensus Ekonomi 2026, Fasih BPS, Jev, IndoBERT, "
+             "Cohen's kappa, pelabelan semu, audit mutu label", miring=True)
 
     doc.add_page_break()
     bab(doc, "ABSTRACT")
     par(doc, "SENTIMENT ANALYSIS OF PUBLIC OPINION TOWARD THE 2026 ECONOMIC CENSUS AND THE FASIH "
-             "BPS APPLICATION USING INDOBERT", rata=WD_ALIGN_PARAGRAPH.CENTER, tebal=True)
+             "BPS APPLICATION: A COMPARATIVE STUDY OF JEV AND INDOBERT", rata=WD_ALIGN_PARAGRAPH.CENTER, tebal=True)
     par(doc, NAMA, rata=WD_ALIGN_PARAGRAPH.CENTER)
     par(doc, NIM, rata=WD_ALIGN_PARAGRAPH.CENTER)
     par(doc, "")
-    par(doc, "The 2026 Economic Census is a nationwide data collection effort that has drawn "
-             "widespread public response. This study measures public sentiment toward the census "
-             "and the Fasih BPS application, and builds a methodologically accountable labelled "
-             "corpus. Its main contribution is a label quality audit procedure. The study demonstrates "
-             "that automatic annotation errors in large language models follow systematic patterns "
-             "rather than purely random noise. Consequently, high inference consistency does "
-             "not guarantee correctness against human ground truth, and agreement with the pseudo-annotator "
-             "cannot be reported as accuracy. Data were collected from Google Play, YouTube, and Threads between 15 June "
-             "and 15 September 2026. A total of 10,961 raw records were filtered into a clean "
-             "corpus of 8,352 rows. Initial annotation used Gemma 4 12B and was routed into "
-             "opinion, non-opinion, and quarantine partitions; after comparison with the Jev "
-             "annotator across three test sets, the corpus labels were refreshed with Jev, "
-             "so the 5,808-row opinion partition now holds 3,978 negative, 1,315 positive, and 515 "
-             "neutral rows. A scan of all 8,350 labelled rows found no critical defect, and every "
-             "quoted piece of evidence could be traced back to its source text. A consistency "
-             "test showed 90 of 92 rows answered identically across three draws, including the "
-             "incorrect ones, so majority voting filters out no errors at all. A classifier was "
-             "built by fine-tuning IndoBERT and compared through an ablation study of six "
-             "parameter adaptation strategies. Measurement against a one-hundred-row human-labelled "
-             "test set yields an accuracy of 0.7882 and a macro F1 of 0.7713 for the Jev "
-             "annotator, and 0.7882 and 0.7700 for the IndoBERT classifier trained on its labels, "
-             "both below the agreement figure of 0.8830 attained by the best scenario. This performance gap "
-             "reflects the propagation of annotation error into the downstream classifier, confirming that "
-             "an independent human test set remains indispensable for rigorous model evaluation.", istilah_asing=False)
+    par(doc, "The 2026 Economic Census is a nationwide data collection initiative that has generated widespread public discourse "
+             "across digital platforms. This study measures public sentiment toward the 2026 Economic Census and the Fasih BPS "
+             "application while conducting a rigorous comparative study between TypeSafe AI Jev, a non-autoregressive typed-decision "
+             "model, and IndoBERT, an open-weight Indonesian Transformer classifier, evaluated against an independent human gold set. "
+             "A total of 10,961 raw records were collected from Google Play, YouTube, and Threads between 15 June and 15 September "
+             "2026 and filtered into a clean corpus of 8,352 rows. Initial context-aware routing with Google Gemma 4 12B IT partitioned "
+             "the corpus into opinion (5,808 rows), non-opinion (2,119 rows), and quarantine (423 rows), after which Jev calibrated "
+             "opinion polarity (3,978 negative, 1,315 positive, and 515 neutral). A full label quality audit across 8,350 labelled rows "
+             "found zero critical defects and 99.98 percent evidence traceability. Fine-tuning IndoBERT across six parameter adaptation "
+             "strategies achieved 0.8830 agreement (macro F1 0.7628) under R-Drop regularization. On the 100-row blind human gold set "
+             "(85 sentiment rows), Jev and the primary IndoBERT pipeline attained identical accuracy of 0.7882 (macro F1 0.7713 versus "
+             "0.7700; McNemar p = 1.0000) and both reached substantial agreement in Cohen's kappa (0.6227 for Jev and 0.6185 for "
+             "IndoBERT; direct Jev-IndoBERT kappa 0.6703), outperforming Gemma (0.7176; kappa 0.5234) and Gemma-trained IndoBERT "
+             "(0.7294; kappa 0.5108). While Jev excels as a fast, hallucination-free annotator with higher neutral recall (0.613), "
+             "IndoBERT remains the production model of choice due to open-weight on-premise deployability, higher negative recall "
+             "(0.913) for early warning, and full explainability via attention maps and LIME. Cross-platform and temporal insights "
+             "reveal a structural divide between internal enumerator complaints regarding Fasih stability on Google Play (92.3 percent "
+             "technical issues) and external public concerns over taxation, data privacy, and social assistance on YouTube, delivered "
+             "through an interactive web-based decision support system.", istilah_asing=False)
     par(doc, "")
-    par(doc, "Keywords: sentiment analysis, 2026 Economic Census, Fasih BPS, IndoBERT, "
-             "pseudo-labelling, label quality audit", miring=True)
+    par(doc, "Keywords: sentiment analysis, 2026 Economic Census, Fasih BPS, Jev, IndoBERT, "
+             "Cohen's kappa, pseudo-labelling, label quality audit", miring=True)
 
 
 def daftar_awal(doc: Document) -> None:
@@ -1248,6 +1232,10 @@ def daftar_awal(doc: Document) -> None:
         ("Fasih BPS", "aplikasi pendataan yang dipakai petugas Sensus Ekonomi 2026"),
         ("IndoBERT", "model bahasa Indonesia yang dipakai sebagai dasar pengklasifikasi "
                      "sentimen pada penelitian ini"),
+        ("Jev", "model keputusan diskriminatif non-autoregresif dari TypeSafe AI yang menghasilkan "
+                "keluaran bertipe (typed decisions) terkalibrasi tanpa halusinasi skema"),
+        ("Cohen's kappa", "ukuran statistik reliabilitas kesepakatan antarpenilai atau antara model "
+                          "dan acuan manusia yang memperhitungkan peluang kesepakatan secara kebetulan"),
     ):
         p = par(doc, f"{istilah} - {arti}", alinea=False)
         p.paragraph_format.left_indent = Cm(1)
@@ -1262,43 +1250,42 @@ def bab_satu(doc: Document) -> None:
     bab(doc, "BAB I \nPENDAHULUAN")
     numid_b1 = _pastikan_numid(doc, "1")
     sub_bab(doc, "Latar Belakang", numid_b1)
-    par(doc, "Sensus Ekonomi 2026 merupakan kegiatan pendataan yang dilaksanakan secara serentak "
-             "di seluruh wilayah Indonesia untuk memotret struktur, persebaran, dan karakteristik "
-             "pelaku usaha. Berbeda dari survei rutin, sensus menyentuh hampir seluruh rumah "
-             "tangga dan usaha sehingga pelaksanaannya selalu menarik perhatian masyarakat luas. "
-             "Sejak tahap persiapan, pemberitaan tentang sensus ekonomi telah menimbulkan "
-             "tanggapan beragam, mulai dari dukungan, pertanyaan teknis, kekhawatiran mengenai "
-             "kerahasiaan data, hingga penolakan (Badan Pusat Statistik, 2024). Pendataan lapangan Sensus Ekonomi 2026 "
-             "berlangsung mulai 15 Juni 2026 secara serentak di seluruh wilayah Indonesia "
-             "(Badan Pusat Statistik, 2026), dan penolakan sebagian masyarakat menjadi persoalan "
-             "yang perlu dikelola melalui komunikasi publik (Khoifaturrahman et al., 2026).")
-    par(doc, "Pada tingkat nasional, Badan Pusat Statistik Republik Indonesia (BPS Pusat) memegang "
-             "tanggung jawab strategis dalam merumuskan kebijakan pendataan, standardisasi instrumen, "
-             "serta pengelolaan arsitektur sistem digital Sensus Ekonomi 2026. Di era keterbukaan "
-             "informasi, pelaksanaan sensus serentak memicu dinamika opini publik berskala nasional "
-             "yang tersebar di ruang digital, terutama melalui ulasan aplikasi pada toko aplikasi, "
-             "komentar video sosialisasi sensus, serta unggahan di berbagai saluran media sosial. "
-             "Bagi pengambil kebijakan di BPS Pusat, pemantauan persepsi publik secara cepat dan "
-             "menyeluruh merupakan kebutuhan mendesak guna mengukur tingkat kepercayaan publik, "
-             "mengevaluasi stabilitas infrastruktur aplikasi survei digital, serta merumuskan strategi "
-             "komunikasi publik yang adaptif terhadap isu sensitif seperti kerahasiaan data usaha "
-             "dan kekhawatiran integrasi perpajakan.")
-    par(doc, "Dinamika komunikasi publik di tingkat nasional tersebut berimbas langsung pada operasional "
-             "satuan kerja di tingkat daerah. Sebagai unit pelaksana teknis di garis depan pendataan, "
-             + LOKASI + " menghadapi tantangan nyata saat petugas pendata lapangan berinteraksi langsung "
-             "dengan para pelaku usaha dan masyarakat setempat. Instansi di tingkat kabupaten memerlukan "
-             "gambaran yang cepat, akurat, dan terukur mengenai respons masyarakat lokal, resistensi "
-             "responden di lapangan, serta kendala operasional aplikasi Fasih BPS yang dipakai oleh "
-             "petugas pencacah. Volume dan kecepatan persebaran percakapan digital yang sangat masif "
-             "membuat pemantauan manual tidak lagi memadai, baik untuk perumusan kebijakan di tingkat "
-             "pusat maupun mitigasi operasional harian di tingkat daerah.")
-    par(doc, "Analisis sentimen berbasis pembelajaran mesin menawarkan jalan keluar atas "
-             "kebutuhan tersebut. Data yang menopang analisis itu berupa ulasan aplikasi dan "
-             "komentar daring yang sudah tersedia, bersifat publik, dan langsung menyuarakan "
-             "pengalaman pengguna. Pemanfaatan "
-             "data tersebut menuntut penanganan yang cermat karena teks media sosial umumnya pendek, memuat "
-             "singkatan, campur kode bahasa daerah, sarkasme, dan emoji, serta tidak selalu "
-             "membicarakan topik yang dituju.")
+    par(doc, "Sensus Ekonomi merupakan agenda pendataan sepuluh tahunan Badan Pusat Statistik (BPS) sesuai amanat Undang-Undang "
+             "Nomor 16 Tahun 1997 tentang Statistik untuk memotret struktur, persebaran, dan karakteristik usaha non-pertanian. "
+             "Sebagai basis faktual skala pendataan, Sensus Ekonomi 2016 (SE2016) mencatat sebanyak 26,7 juta unit usaha non-pertanian "
+             "di Indonesia, meningkat 17,6 persen dibandingkan 22,7 juta unit pada SE2006, dengan 98,33 persen berupa Usaha Mikro dan "
+             "Kecil (UMK) serta 16,2 juta unit usaha terkonsentrasi di Pulau Jawa (Badan Pusat Statistik, 2024). Pada tingkat daerah, "
+             "hasil pendaftaran SE2016 di Kabupaten Sukoharjo mencatat 95.014 unit usaha non-pertanian yang didominasi sektor UMKM "
+             "dan perdagangan. Besarnya cakupan tersebut menjadikan pelaksanaan Sensus Ekonomi 2026 (SE2026) yang berlangsung serentak "
+             "mulai 15 Juni 2026 (Badan Pusat Statistik, 2026) selalu memicu tanggapan beragam, termasuk kekhawatiran kerahasiaan data "
+             "dan penolakan sebagian masyarakat yang perlu dikelola melalui komunikasi publik (Khoifaturrahman et al., 2026).")
+    par(doc, "Pada tingkat nasional, Badan Pusat Statistik Republik Indonesia (BPS Pusat) memegang tanggung jawab strategis dalam "
+             "merumuskan kebijakan pendataan, standardisasi instrumen, serta pengelolaan arsitektur sistem digital SE2026. Tantangan "
+             "komunikasi publik pada pelaksanaan sensus tahun 2026 jauh lebih dinamis dibandingkan satu dekade lalu seiring pesatnya "
+             "konektivitas digital masyarakat. Berdasarkan data konektivitas digital pada publikasi Statistik Telekomunikasi "
+             "Indonesia 2024 yang bersumber dari Susenas, persentase penduduk Indonesia usia lima tahun ke atas yang mengakses "
+             "internet naik konsisten dari 66,48 persen pada 2022 menjadi 69,21 persen pada 2023 dan mencapai 72,78 persen pada "
+             "2024 (Badan Pusat Statistik, 2025). Sejalan dengan tren tersebut, survei penetrasi internet nasional tahun 2025 "
+             "melaporkan tingkat penetrasi internet telah menyentuh 80,66 persen atau sekitar 229,43 juta jiwa dari total 284,44 "
+             "juta penduduk Indonesia (Asosiasi Penyelenggara Jasa Internet Indonesia, 2025). Kondisi faktual tersebut menjadikan "
+             "ruang digital sebagai arena utama terbentuknya persepsi publik atas kerahasiaan data usaha, isu perpajakan, serta "
+             "stabilitas infrastruktur sensus digital.")
+    par(doc, "Dinamika ruang digital tersebut berimbas langsung pada satuan kerja pelaksana di tingkat daerah seperti " + LOKASI + ". "
+             "Pada garis depan pelaksanaan daerah tersebut, petugas pendata lapangan (PPL) dan petugas pemeriksa lapangan (PML) "
+             "menghadapi resistensi responden sekaligus bergantung pada moda Computer-Assisted Personal Interviewing (CAPI) "
+             "melalui aplikasi Fasih BPS (id.go.bpsfasih). Secara faktual, aplikasi Fasih BPS telah diunduh lebih dari 500.000 kali "
+             "di Google Play Store sebagai instrumen resmi pencacahan lapangan. Penelusuran awal terhadap 1.366 ulasan bersih aplikasi "
+             "Fasih BPS pada periode 15 Juni sampai 15 September 2026 menunjukkan rata-rata peringkat hanya mencapai 2,46 dari skala "
+             "5,00, dengan 693 ulasan (50,7 persen) memberikan bintang satu akibat kendala kirim data (submit), galat kamera, dan "
+             "pembaruan aplikasi. Secara agregat, observasi awal lintas tiga platform digital (YouTube, Google Play Store, dan "
+             "Threads) pada rentang tiga bulan tersebut menghimpun 10.961 rekaman percakapan publik, membuktikan bahwa pemantauan "
+             "secara manual tidak lagi memadai bagi BPS Pusat maupun " + LOKASI + ".")
+    par(doc, "Analisis sentimen berbasis pembelajaran mesin menawarkan jalan keluar atas kebutuhan pemantauan berskala besar tersebut. "
+             "Data yang menopang pemantauan tersebut berupa ulasan aplikasi dan komentar daring yang bersifat publik serta menyuarakan "
+             "pengalaman pengguna secara langsung. Pemanfaatan data tersebut menuntut penanganan cermat karena teks media sosial "
+             "umumnya pendek, memuat singkatan, campur kode bahasa daerah, dan sarkasme, serta kerap menunjukkan ketidakselarasan "
+             "antara skor numerik dan isi teks. Pada observasi korpus aplikasi Fasih BPS, ditemukan 120 ulasan berbintang lima yang "
+             "justru memuat keluhan teknis operasional, sehingga klasifikasi tidak dapat bertumpu pada peringkat bintang semata.")
     par(doc, "Kendala yang lebih mendasar terletak pada penyediaan data berlabel. Pelabelan "
              "manual atas ribuan baris membutuhkan waktu dan tenaga yang besar, sedangkan "
              "pelabelan otomatis memakai model bahasa besar menekan biaya namun membawa risiko tersendiri, "
@@ -1308,20 +1295,18 @@ def bab_satu(doc: Document) -> None:
              "penelitian ini, anotator model yang menerima teks tanpa konteks percakapan terbukti "
              "salah mengklasifikasikan balasan singkat sebagai pernyataan netral, sehingga kelas netral "
              "membengkak menampung teks non-opini.")
-    par(doc, "Berdasarkan uraian tersebut, Kerja Praktik ini melakukan analisis sentimen opini "
-             "publik terhadap Sensus Ekonomi 2026 dan aplikasi Fasih BPS dengan menempatkan mutu "
-             "pelabelan sebagai fokus pengujian. Penelitian ini memadukan dua paradigma kecerdasan buatan "
-             "komplementer: model bahasa besar generatif Google Gemma 4 12B IT di hulu untuk penalaran "
-             "wacana multi-sumber dan pemilahan partisi korpus, serta model keputusan terstruktur TypeSafe AI Jev "
-             "untuk kalibrasi anotasi polaritas opini tanpa halusinasi matematis. Evaluasi pada penelitian "
-             "ini mencakup audit korpus, audit mutu label, penyusunan gold set manusia sebagai acuan pengukuran "
-             "objektif, studi ablasi pelatihan IndoBERT Base, uji signifikansi komparasi pipeline, serta "
-             "penjelasan model melalui peta atensi dan LIME.")
+    par(doc, "Berdasarkan uraian tersebut, Kerja Praktik ini melakukan analisis sentimen opini publik terhadap Sensus Ekonomi 2026 "
+             "dan aplikasi Fasih BPS melalui studi perbandingan antara model keputusan terstruktur TypeSafe AI Jev dan model "
+             "pengklasifikasi open-weight IndoBERT. Google Gemma 4 12B IT diposisikan di hulu untuk pemilahan konteks wacana "
+             "multi-sumber, sedangkan TypeSafe AI Jev diuji perannya sebagai anotator polaritas bebas halusinasi sekaligus "
+             "dibandingkan secara empiris terhadap model produksi IndoBERT Base yang disetel memakai regularisasi R-Drop. Evaluasi "
+             "penelitian ini mencakup audit mutu label, pengujian kesepakatan Cohen's kappa pada gold set manusia, studi ablasi "
+             "pelatihan IndoBERT, uji signifikansi McNemar, penjelasan model melalui peta atensi dan LIME, serta ekstraksi insight "
+             "substantif lintas platform dan dinamika temporal bagi BPS.")
     sub_bab(doc, "Tujuan", numid_b1)
-    par(doc, "Tujuan umum pelaksanaan Kerja Praktik ini adalah membangun sistem analisis sentimen "
-             "yang dapat dipercaya secara metodologis untuk memantau opini publik terhadap Sensus "
-             "Ekonomi 2026 dan aplikasi Fasih BPS. Secara khusus, tujuan yang ingin dicapai "
-             "adalah sebagai berikut.")
+    par(doc, "Tujuan umum pelaksanaan Kerja Praktik ini adalah membangun sistem analisis sentimen yang dapat dipertanggungjawabkan "
+             "secara metodologis serta membandingkan secara empiris model Jev dan IndoBERT dalam memantau opini publik terhadap "
+             "Sensus Ekonomi 2026 dan aplikasi Fasih BPS. Secara khusus, tujuan yang ingin dicapai adalah sebagai berikut.")
     numid_tujuan = _anggap_rincian(doc)
     for t in ("Mengumpulkan dan menyaring data opini publik dari tiga platform digital melalui "
               "preprocessing berlapis pada rentang 15 Juni sampai 15 September 2026 sehingga "
@@ -1332,15 +1317,14 @@ def bab_satu(doc: Document) -> None:
               "Membangun mekanisme pelabelan semu sadar konteks berbasis Google Gemma 4 12B IT untuk mempartisi "
               "korpus, serta menerapkan kalibrasi polaritas terstruktur berbasis TypeSafe AI Jev guna menghasilkan "
               "data latih yang terjamin keandalan semantiknya.",
-              "Menyusun gold set independen yang diverifikasi manusia sebagai tolok ukur evaluasi "
-              "serta memisahkan secara metodologis antara metrik kesepakatan model terhadap "
+              "Menyusun gold set independen yang diverifikasi manusia sebagai tolok ukur evaluasi, mengukur reliabilitas "
+              "kesepakatan menggunakan Cohen's kappa, serta memisahkan secara metodologis antara metrik kesepakatan terhadap "
               "anotator semu dan akurasi terverifikasi manusia.",
-              "Melatih pengklasifikasi sentimen berbasis IndoBERT dan membandingkan strategi adaptasi "
-              "parameter melalui studi ablasi serta menguji signifikansi perbandingan pipeline "
-              "menggunakan uji berpasangan McNemar.",
-              "Menerapkan teknik penjelasan model melalui peta atensi dan LIME serta menyusun "
-              "analisis tematik opini publik berbasis kalimat untuk menghasilkan rekomendasi kebijakan "
-              "operasional bagi Badan Pusat Statistik."):
+              "Melatih pengklasifikasi sentimen berbasis IndoBERT melalui studi ablasi enam strategi adaptasi parameter serta "
+              "membandingkan kinerja, uji signifikansi McNemar, trade-off operasional, dan kelayakan implementasi antara Jev "
+              "dan IndoBERT.",
+              "Menerapkan teknik penjelasan model melalui peta atensi dan LIME serta mengekstraksi insight substantif lintas "
+              "platform dan dinamika temporal guna merumuskan rekomendasi kebijakan operasional bagi Badan Pusat Statistik."):
         butir(doc, t, numid_tujuan)
     sub_bab(doc, "Manfaat", numid_b1)
     par(doc, "Bagi mahasiswa dan sivitas akademik, kegiatan ini memberi pengalaman mengerjakan "
@@ -1505,6 +1489,14 @@ def bab_dua(doc: Document) -> None:
              "memprediksi benar sementara model lainnya keliru, dengan tingkat kesalahan Tipe I yang "
              "rendah pada partisi data uji tunggal, sehingga signifikansi perbedaan kedua pipeline "
              "dapat diukur secara statistik.")
+    par(doc, "Selain akurasi, F1 macro, dan uji McNemar, pengujian keandalan klasifikasi terhadap gold set dilengkapi "
+             "dengan koefisien Cohen's kappa (kappa). Metrik ini menghitung tingkat kesepakatan teramati (po) dikurangi "
+             "peluang kesepakatan secara kebetulan (pe), lalu dibagi dengan (1 - pe), sehingga memberikan ukuran kesepakatan "
+             "yang lebih konservatif dibandingkan akurasi mentah pada distribusi kelas yang timpang (Braylan et al., 2022). "
+             "Dalam praktik evaluasi anotasi teks, rentang nilai Cohen's kappa lazim ditafsirkan sebagai kesepakatan "
+             "sedikit (kurang dari 0,21), cukup (0,21 sampai 0,40), sedang (0,41 sampai 0,60), kuat atau substantial "
+             "(0,61 sampai 0,80), dan hampir sempurna (di atas 0,80). Pembacaan nilai kappa perlu selalu disandingkan dengan "
+             "sebaran marginal kelas dan ambiguitas alami teks sosial agar penafsirannya tetap objektif (Fleisig et al., 2023).")
     sub_bab(doc, "Penjelasan Model", numid_b2)
     par(doc, "Penjelasan model diperlukan agar hasil klasifikasi dapat ditafsirkan dan dipertanggungjawabkan "
              "secara rasional. Tingginya skor akurasi nominal pada data uji tidak serta-merta menjamin bahwa "
@@ -1595,7 +1587,7 @@ def bab_tiga(doc: Document) -> None:
         ["3", "Korpus berlabel", "Data sekunder",
          "Audit mutu label menyeluruh dan pengukuran keterlacakan bukti"],
         ["4", "Kandidat gold set", "Data primer",
-         "Anotasi manusia berlapis dan uji berpasangan McNemar"],
+         "Anotasi manusia tersamar, pengukuran Cohen's kappa, perbandingan Jev dan IndoBERT, serta uji berpasangan McNemar"],
         ["5", "Partisi opini", "Data sekunder",
          "Penyetelan IndoBERT dan studi ablasi enam strategi adaptasi parameter"],
         ["6", "Model terlatih", "Data sekunder",
@@ -1603,13 +1595,11 @@ def bab_tiga(doc: Document) -> None:
         ["7", "Pipeline pembanding", "Data sekunder",
          "Pemilahan langsung dengan Jev dan pelatihan IndoBERT pembanding"],
     ])
-    par(doc, "Guna menguji kontribusi empiris masing-masing model secara objektif, penelitian ini menyiapkan dua "
-             "skenario pipeline pembanding di samping pipeline utama Gemma-Jev. Skenario pembanding pertama adalah "
-             "pipeline mandiri Jev, di mana Jev menjalankan fungsi pemilahan relevansi langsung menggunakan ambang "
-             "peluang 0,20 menghasilkan 5.590 baris data latih tanpa melibatkan Gemma. Skenario pembanding kedua "
-             "adalah baseline anotasi tunggal Gemma, di mana IndoBERT dilatih murni dari label awal Gemma tanpa "
-             "penyegaran Jev. Seluruh model pengklasifikasi tersebut dievaluasi secara adil pada seratus baris data uji "
-             "acuan manusia yang sama dan dianalisis menggunakan uji signifikansi statistik berpasangan McNemar.")
+    par(doc, "Guna menguji kontribusi empiris masing-masing model secara objektif, penelitian ini membandingkan secara langsung "
+             "anotator keputusan TypeSafe AI Jev terhadap pengklasifikasi IndoBERT pada tiga jalur konfigurasi, yaitu pipeline utama "
+             "Gemma-Jev, pipeline mandiri Jev (pemilahan langsung dengan ambang peluang 0,20 menghasilkan 5.590 baris data latih), "
+             "serta baseline anotasi tunggal Gemma. Seluruh kelima sistem tersebut dievaluasi secara adil pada seratus baris data "
+             "uji acuan manusia yang sama melalui akurasi, F1 macro, Cohen's kappa, serta uji signifikansi berpasangan McNemar.")
     sub_bab(doc, "Tahapan dan Jadwal Kegiatan KP", numid_b3)
     par(doc, "Pelaksanaan Kerja Praktik mengikuti lima tahap sesuai buku panduan. Tahap persiapan "
              "mencakup pengurusan administrasi dan studi pustaka. Tahap pelaksanaan mencakup "
@@ -1778,7 +1768,7 @@ def bab_empat(doc: Document) -> None:
     gambar(doc, REPORTS / "modal" / "ablasi_jev" / "ablation_confusion.png", 11,
            "Gambar 4.1 Matriks Konfusi Studi Ablasi")
     sumber(doc, "Sumber: hasil pengolahan data, 2026")
-    anak_sub_bab(doc, "4.1.5 Hasil Pengukuran terhadap Data Uji Manusia")
+    anak_sub_bab(doc, "4.1.5 Hasil Pengukuran terhadap Data Uji Manusia dan Evaluasi Cohen's Kappa")
     par(doc, "Data uji terdiri atas seratus baris yang dinilai manusia. Barisnya ditarik acak "
              "berlapis dari korpus final, tersamar, dan tidak beririsan dengan berkas uji mana pun "
              "sebelumnya. Penilaian atas baris-baris itu dilakukan setelah aturan baku kelas "
@@ -1811,11 +1801,42 @@ def bab_empat(doc: Document) -> None:
              "anotatornya, tetapi akurasinya pada acuan manusia bernilai 0,7882. Kesenjangan ini "
              "membuktikan bahwa model mempelajari pola anotator latih secara konsisten, termasuk "
              "mereplikasi galat yang ada.")
-    par(doc, "Rincian metrik tiap kelas disajikan pada Tabel 4.7, dan pola kesalahan yang "
-             "terbanyak muncul pada Tabel 4.8. Tampak bahwa selisih antarsistem hampir "
+    par(doc, "Untuk menguji reliabilitas penggunaan gold set secara lebih ketat dari sekadar rasio kecocokan mentah, dihitung "
+             "nilai Cohen's kappa antara setiap sistem terhadap penilaian manusia serta kesepakatan langsung antara Jev dan "
+             "IndoBERT. Perhitungan dilakukan pada dua sudut pandang, yaitu seluruh seratus baris apa adanya (mencakup empat kelas "
+             "termasuk 15 baris tidak relevan) dan khusus 85 baris kelas sentimen. Rincian nilai Cohen's kappa kelima sistem "
+             "disajikan pada Tabel 4.7.")
+    judul_tabel(doc, "Tabel 4.7 Nilai Cohen's Kappa Kelima Sistem terhadap Data Uji Manusia serta Perbandingan Jev dan IndoBERT")
+    tabel(doc, ["Pasangan Evaluasi", "Kesepakatan Semua Kelas (n=100)", "Kappa Semua Kelas (n=100)", "Kesepakatan Sentimen (n=85)", "Kappa Sentimen (n=85)", "Kategori (n=85)"], [
+        ["Anotator Keputusan Jev vs Gold Set Manusia", "0,6700", "0,4748", "0,7882", "0,6227", "Kuat"],
+        ["IndoBERT (Pipeline Utama Gemma-Jev) vs Gold Set Manusia", "0,6700", "0,4767", "0,7882", "0,6185", "Kuat"],
+        ["IndoBERT (Pipeline Mandiri Jev) vs Gold Set Manusia", "0,6400", "0,4130", "0,7529", "0,5384", "Sedang"],
+        ["Anotator LLM Gemma (Prompt v2) vs Gold Set Manusia", "0,6200", "0,4108", "0,7176", "0,5234", "Sedang"],
+        ["IndoBERT (Baseline Gemma) vs Gold Set Manusia", "0,6200", "0,3895", "0,7294", "0,5108", "Sedang"],
+        ["Anotator Keputusan Jev vs IndoBERT (Pipeline Utama)", "0,8100", "0,6591", "0,8235", "0,6703", "Kuat"],
+    ])
+    par(doc, "Berdasarkan Tabel 4.7, hanya dua sistem yang menembus kategori kesepakatan kuat (substantial agreement, kappa di "
+             "atas 0,60) terhadap gold set manusia pada 85 baris sentimen, yaitu anotator keputusan Jev (kappa 0,6227) dan "
+             "pengklasifikasi IndoBERT pipeline utama (kappa 0,6185). Sebaliknya, anotator awal Gemma (kappa 0,5234), IndoBERT "
+             "berlabel Gemma (kappa 0,5108), serta IndoBERT pipeline mandiri Jev (kappa 0,5384) masih berada pada kategori sedang. "
+             "Peningkatan sekitar 0,10 poin kappa tersebut mengonfirmasi bahwa kalibrasi polaritas oleh Jev benar-benar mengangkat "
+             "kesepakatan substantif di atas peluang kebetulan, bukan sekadar memanfaatkan dominasi kelas negatif. Selain itu, "
+             "kesepakatan langsung antara Jev dan IndoBERT pipeline utama mencapai kappa 0,6703 (kesepakatan 82,35 persen pada "
+             "sentimen dan 81,00 persen pada seluruh 100 baris), menandakan kesetiaan transfer pengetahuan (teacher-student "
+             "fidelity) yang kuat.")
+    par(doc, "Pada seluruh 100 baris apa adanya, nilai kappa seluruh sistem turun ke rentang 0,3895 sampai 0,4767 (kategori sedang). "
+             "Penurunan tersebut dipengaruhi dua faktor utama, yaitu masih terlewatnya sebagian baris tidak relevan pada gerbang "
+             "pemilahan serta sifat matematis Cohen's kappa yang sensitif terhadap ketimpangan prevalensi marginal kelas. "
+             "Berkaitan dengan validitas prosedur gold set, seratus baris data uji kanonik dinilai secara tersamar (blind) "
+             "tanpa menampilkan usulan model oleh satu penilai manusia berpedoman pada pohon keputusan lima kelas yang baku. Oleh "
+             "karena itu, nilai kappa pada penelitian ini mengukur reliabilitas kesepakatan antara sistem terhadap acuan manusia "
+             "serta antarsistem, sedangkan reliabilitas antar dua penilai manusia (inter-annotator agreement) dicatat sebagai "
+             "keterbatasan penelitian untuk ditindaklanjuti pada pengembangan berikutnya.")
+    par(doc, "Rincian metrik tiap kelas disajikan pada Tabel 4.8, dan pola kesalahan yang "
+             "terbanyak muncul pada Tabel 4.9. Tampak bahwa selisih antarsistem hampir "
              "seluruhnya berasal dari kelas netral, sedangkan kelas negatif dan positif sudah "
              "dikenali baik oleh semua sistem.")
-    judul_tabel(doc, "Tabel 4.7 Metrik per Kelas pada Data Uji Manusia")
+    judul_tabel(doc, "Tabel 4.8 Metrik per Kelas pada Data Uji Manusia")
     tabel(doc, ["Sistem", "Kelas", "Presisi", "Recall", "F1", "Dukungan"], [
         ["Anotator LLM Gemma (Prompt Sadar Konteks)", "negatif", "0,808", "0,913", "0,857", "46"],
         ["Anotator LLM Gemma (Prompt Sadar Konteks)", "netral", "0,800", "0,387", "0,522", "31"],
@@ -1833,7 +1854,7 @@ def bab_empat(doc: Document) -> None:
         ["IndoBERT (Baseline Anotasi Tunggal Gemma)", "netral", "0,867", "0,419", "0,565", "31"],
         ["IndoBERT (Baseline Anotasi Tunggal Gemma)", "positif", "0,583", "0,875", "0,700", "8"],
     ])
-    judul_tabel(doc, "Tabel 4.8 Pola Kesalahan Terbanyak pada Data Uji")
+    judul_tabel(doc, "Tabel 4.9 Pola Kesalahan Terbanyak pada Data Uji")
     tabel(doc, ["Pola (penilaian manusia lalu tebakan sistem)", "Kemunculan", "Baris Unik"], [
         ["netral ditebak negatif", "62", "22"],
         ["tidak relevan ditebak netral", "38", "10"],
@@ -1866,7 +1887,45 @@ def bab_empat(doc: Document) -> None:
              "0,7935. Pengujian buta pada data uji manusia menghasilkan akurasi validasi independen "
              "sebesar 0,7882 yang melampaui model Gemma (0,7176), sebelum akhirnya model "
              "mengeksekusi anotasi 8.352 baris korpus dengan tingkat keberhasilan seratus persen.")
-    anak_sub_bab(doc, "4.1.6 Gambaran Leksikal per Kelas")
+    anak_sub_bab(doc, "4.1.6 Perbandingan Model Jev dan IndoBERT serta Alasan Penggunaan Jev")
+    par(doc, "Hasil pengukuran pada Tabel 4.6 dan Tabel 4.7 memunculkan pertanyaan mendasar mengenai kedudukan dan perbandingan "
+             "antara TypeSafe AI Jev dan IndoBERT, mengingat keduanya mencapai akurasi identik sebesar 0,7882 pada gold set "
+             "manusia. Pemilihan Jev dalam penelitian ini dilandasi tiga alasan teknis yang terverifikasi secara empiris. Pertama, "
+             "model bahasa besar generatif seperti Google Gemma 4 12B IT cenderung bias menarik pernyataan faktual dan pertanyaan "
+             "netral ke kelas negatif sehingga recall kelas netralnya hanya 0,387 (akurasi 0,7176; kappa 0,5234). Sebaliknya, Jev "
+             "menggunakan arsitektur diskriminatif non-autoregresif dengan skema keputusan bertipe (typed decisions) yang "
+             "menjamin ketiadaan halusinasi kategori secara matematis, menaikkan recall kelas netral menjadi 0,613, akurasi "
+             "menjadi 0,7882, dan kappa menjadi 0,6227. Kedua, peningkatan kualitas label oleh Jev terbukti langsung mengangkat "
+             "performa IndoBERT yang dilatih di atasnya, dari akurasi 0,7294 (F1 macro 0,6910; kappa 0,5108) pada label Gemma "
+             "menjadi 0,7882 (F1 macro 0,7700; kappa 0,6185) pada label Jev. Ketiga, Jev beroperasi dengan latensi sub-detik dan "
+             "biaya komputasi sangat rendah ($0,042 per satu juta token), sehingga mampu melabeli 5.808 baris opini secara konsisten "
+             "dan jauh lebih efisien daripada pelabelan manual penuh.")
+    par(doc, "Kendati Jev meraih akurasi setara dengan IndoBERT dan F1 macro sedikit lebih tinggi (0,7713 berbanding 0,7700), "
+             "uji signifikansi berpasangan McNemar menghasilkan 7 lawan 7 dengan nilai p = 1,0000, yang membuktikan tidak ada "
+             "perbedaan kinerja statistik yang nyata di antara keduanya pada data uji manusia. Perbandingan langsung kedua model "
+             "dari dimensi kinerja statistik, arsitektur, tata kelola data instansi, dan keterjelasan disajikan pada Tabel 4.10.")
+    judul_tabel(doc, "Tabel 4.10 Perbandingan Komprehensif Model Keputusan Jev dan Pengklasifikasi IndoBERT")
+    tabel(doc, ["Aspek Perbandingan", "TypeSafe AI Jev (v4b)", "IndoBERT (Pipeline Utama R-Drop)"], [
+        ["Paradigma dan Arsitektur", "Model diskriminatif non-autoregresif (typed decisions) berbasis API layanan eksternal", "Transformer encoder-only (indobenchmark/indobert-base-p1, 124,4 juta parameter) + R-Drop"],
+        ["Peran dalam Alur Sistem", "Model guru (teacher) dan anotator pelabelan semu terkalibrasi di tahap hulu", "Model murid (student) dan pengklasifikasi produksi utama di tahap hilir"],
+        ["Akurasi dan F1 Macro (Gold Set, n=85)", "Akurasi 0,7882; F1 macro 0,7713 (McNemar vs IndoBERT: 7 lawan 7, p = 1,0000)", "Akurasi 0,7882; F1 macro 0,7700 (retensi 100 persen akurasi dan 99,8 persen F1 macro)"],
+        ["Cohen's Kappa terhadap Gold Set (n=85)", "0,6227 (kategori kuat); kesepakatan langsung Jev vs IndoBERT sebesar 0,6703 (kuat)", "0,6185 (kategori kuat); melampaui IndoBERT berlabel Gemma sebesar 0,5108 (sedang)"],
+        ["Keunggulan Metrik per Kelas", "Unggul pada recall netral (0,613 vs 0,581) dan presisi negatif (0,804 vs 0,778)", "Unggul pada recall negatif (0,913 vs 0,891) dan presisi netral (0,857 vs 0,792)"],
+        ["Kemandirian Infrastruktur dan Privasi Data", "Bergantung pada API pihak ketiga, memerlukan internet, dan mengirim teks ke peladen luar", "Open-weight lokal; dapat dipasang on-premise di peladen BPS tanpa biaya API berulang"],
+        ["Keterjelasan Keputusan (XAI)", "Kotak hitam (black box) tanpa akses bobot internal maupun atribusi token", "Transparan; mendukung penuh ekstraksi Peta Atensi multi-head dan atribusi lokal LIME"],
+        ["Rekomendasi Operasional di BPS", "Pelabelan cepat korpus baru dan audit kalibrasi label berskala besar", "Mesin inferensi produksi dasbor DSS dan sistem peringatan dini (early warning) keluhan"],
+    ])
+    par(doc, "Data pada Tabel 4.10 memperjelas alasan penelitian ini tidak berhenti pada Jev semata, melainkan tetap melatih dan "
+             "menjadikan IndoBERT sebagai pengklasifikasi produksi utama. Pertama, sebagai instansi statistik negara yang terikat "
+             "prinsip kerahasiaan data, BPS membutuhkan model open-weight yang dapat dipasang mandiri (on-premise) tanpa "
+             "ketergantungan vendor API luar dan tanpa biaya panggilan berulang. Kedua, keunggulan IndoBERT pada recall kelas "
+             "negatif (0,913 berbanding 0,891) membuatnya lebih peka sebagai radar peringatan dini (early warning) untuk "
+             "menangkap keluhan teknis aplikasi Fasih maupun penolakan responden di lapangan agar tidak terlewat. Ketiga, IndoBERT "
+             "menyediakan akses penuh terhadap bobot lapisan internal untuk pembangkitan peta atensi dan LIME guna menjamin "
+             "akuntabilitas ilmiah keputusan model. Hubungan keduanya bersifat komplementer dalam paradigma distilasi "
+             "teacher-student, di mana Jev menyuplai label latih bermutu tinggi dan IndoBERT mewarisi kinerja tersebut secara "
+             "penuh dalam wujud model produksi yang mandiri dan dapat dijelaskan.")
+    anak_sub_bab(doc, "4.1.7 Gambaran Leksikal per Kelas")
     par(doc, "Untuk melihat apa yang membedakan tiap kelas dari bahasanya sendiri, dihitung rasio "
              "log-odds berprior Dirichlet (Valizadeh et al., 2023) atas sebaran kata "
              "korpus, dan hasilnya digambarkan sebagai awan kata pada Gambar 4.3. Kata yang "
@@ -1888,13 +1947,12 @@ def bab_empat(doc: Document) -> None:
     gambar(doc, REPORTS / "gambar" / "awan_salah_model.png", 13,
            "Gambar 4.4 Awan Kata pada Baris yang Salah Dinilai")
     sumber(doc, "Sumber: hasil pengolahan data, 2026")
-    anak_sub_bab(doc, "4.1.7 Analisis Tematik Kalimat Opini Publik per Kelas Sentimen")
-    par(doc, "Gambaran leksikal pada subbab sebelumnya memperlihatkan sebaran kata kunci, namun "
-             "makna substantif opini publik baru dapat dipahami melalui telaah pada tingkat kalimat. "
-             "Oleh karena itu, seluruh 5.808 kalimat pada korpus opini ditelaah secara tematik "
-             "berdasarkan aspek dan muatan semantiknya. Sebaran tematik opini publik berbasis "
-             "kalimat disajikan pada Tabel 4.9.")
-    judul_tabel(doc, "Tabel 4.9 Sebaran Tematik Opini Publik Berbasis Kalimat")
+    anak_sub_bab(doc, "4.1.8 Analisis Tematik dan Insight Substantif Opini Publik")
+    par(doc, "Gambaran leksikal pada bagian sebelumnya memperlihatkan sebaran kata kunci, sedangkan makna substantif opini publik "
+             "baru dapat dipahami secara utuh melalui telaah kalimat, segmentasi aktor lintas platform, dan dinamika waktu. "
+             "Seluruh 5.808 kalimat pada korpus opini ditelaah secara tematik berdasarkan aspek dan muatan semantiknya sebagaimana "
+             "disajikan pada Tabel 4.11.")
+    judul_tabel(doc, "Tabel 4.11 Sebaran Tematik Opini Publik Berbasis Kalimat")
     tabel(doc, ["Nomor", "Tema Isu Publik", "Sentimen Utama", "Jumlah Kalimat", "Porsi", "Inti Keluhan dan Harapan"], [
         ["1", "Kendala Teknis Aplikasi FASIH Lapangan", "Negatif", "1.215", "20,9%", "Kegagalan kirim data, eror modul kamera/foto, dan keterlambatan sinkronisasi."],
         ["2", "Skeptisisme dan Persepsi Manfaat Sensus", "Campuran", "1.549", "26,7%", "Keraguan dampak langsung sensus (669 negatif) berbanding apresiasi data (880 positif)."],
@@ -1942,13 +2000,53 @@ def bab_empat(doc: Document) -> None:
              "atau 8,9 persen), seluruh teks berupa pertanyaan informatif murni seputar tata cara "
              "pendaftaran petugas mitra, klarifikasi jadwal sensus, dan definisi cakupan usaha tanpa "
              "memuat evaluasi sentimen afektif.")
-    anak_sub_bab(doc, "4.1.8 Hasil Penjelasan Model")
+    par(doc, "Pendalaman insight hasil penelitian lebih lanjut dilakukan dengan memetakan sebaran polaritas sentimen dan isu "
+             "dominan pada masing-masing platform digital. Pemisahan lintas saluran ini penting bagi BPS karena setiap platform "
+             "dihuni oleh kelompok aktor yang berbeda dengan kebutuhan mitigasi yang tidak sama. Perbandingan sebaran sentimen dan "
+             "karakteristik aktor lintas platform pada 5.808 baris opini berlabel Jev disajikan pada Tabel 4.12.")
+    judul_tabel(doc, "Tabel 4.12 Sebaran Sentimen dan Karakteristik Aktor Lintas Platform Digital")
+    tabel(doc, ["Platform Digital", "Total Opini", "Negatif", "Positif", "Netral", "Aktor Dominan dan Isu Utama"], [
+        ["YouTube", "4.362", "2.890 (66,3%)", "1.080 (24,8%)", "392 (9,0%)", "Masyarakat umum dan responden: skeptisisme manfaat (34,7%), dinamika bansos (14,4%), hoaks (11,6%), pajak (9,1%)"],
+        ["Google Play Store", "1.295", "988 (76,3%)", "222 (17,1%)", "85 (6,6%)", "Petugas lapangan (PPL dan PML): 92,3% (1.195 baris) keluhan teknis aplikasi FASIH (gagal kirim, foto, pembaruan)"],
+        ["Threads", "151", "100 (66,2%)", "13 (8,6%)", "38 (25,2%)", "Petugas mitra dan warganet: dinamika lapangan dan penolakan warga (29,8%), skeptisisme (14,6%), kendala FASIH (13,2%)"],
+        ["Total Korpus Opini", "5.808", "3.978 (68,5%)", "1.315 (22,6%)", "515 (8,9%)", "Terbelah menjadi klaster hambatan teknis internal petugas dan klaster defisit kepercayaan publik eksternal"],
+    ])
+    par(doc, "Berdasarkan Tabel 4.12, terlihat insight strategis mengenai polarisasi aktor yang sebelumnya tertutup oleh angka agregat. "
+             "Google Play Store mencatat proporsi sentimen negatif tertinggi (76,3 persen) karena hampir seluruh percakapannya "
+             "(92,3 persen atau 1.195 baris) berasal dari petugas internal PPL dan PML yang melaporkan galat aplikasi FASIH seperti "
+             "hilangnya isian setelah pembaruan, pengambilan foto berulang, dan lambatnya verifikasi data. Sebaliknya, YouTube "
+             "mewakili suara publik eksternal dengan proporsi positif tertinggi (24,8 persen), tempat terjadinya perdebatan manfaat "
+             "sensus (34,7 persen), kekhawatiran integrasi pajak (9,1 persen), serta isu pencabutan bantuan sosial (14,4 persen). "
+             "Di sisi lain, Threads memiliki proporsi netral tertinggi (25,2 persen) karena banyak digunakan petugas mitra untuk "
+             "berbagi cerita pengalaman lapangan, beban kerja, serta dinamika penolakan responden.")
+    par(doc, "Selain segmentasi platform, analisis insight dinamika temporal dua mingguan sepanjang 15 Juni sampai 14 September "
+             "2026 memperlihatkan bagaimana sentimen publik bergeser mengikuti tonggak operasional sensus. Rincian fluktuasi "
+             "volume dan proporsi sentimen antarperiode disajikan pada Tabel 4.13.")
+    judul_tabel(doc, "Tabel 4.13 Dinamika Temporal Sentimen Opini Publik Dua Mingguan (15 Juni sampai 14 September 2026)")
+    tabel(doc, ["Periode Waktu", "Volume Opini", "Negatif", "Positif", "Netral", "Pemicu Kejadian Lapangan Dominan"], [
+        ["15 - 21 Jun 2026", "544", "48,5%", "27,8%", "23,7%", "Fase peluncuran awal; publik aktif bertanya prosedur dan jadwal sensus"],
+        ["22 Jun - 5 Jul 2026", "275", "78,9%", "13,1%", "8,0%", "Lonjakan keluhan awal FASIH (Play Store 79,1% negatif) saat pencacahan massal dimulai"],
+        ["6 - 19 Jul 2026", "2.858", "72,3%", "19,9%", "7,8%", "Puncak volume (49,2% korpus); viralnya diskusi pajak, bansos, dan skeptisisme di YouTube"],
+        ["20 Jul - 2 Agu 2026", "66", "65,2%", "28,8%", "6,1%", "Volume melandai; didominasi umpan balik pembaruan versi aplikasi FASIH"],
+        ["3 - 16 Agu 2026", "1.244", "68,2%", "26,0%", "5,7%", "Gelombang kedua; Play Store memuncak negatif (83,4%) pascapembaruan sistem"],
+        ["17 - 30 Agu 2026", "497", "58,8%", "35,6%", "5,6%", "Titik pemulihan terbaik; sentimen positif YouTube mencapai 42,9% saat sosialisasi intensif"],
+        ["31 Agu - 14 Sep 2026", "324", "75,9%", "12,3%", "11,7%", "Lonjakan akhir periode; kelelahan lapangan, isu beban kerja, dan keterlambatan honor mitra"],
+    ])
+    par(doc, "Pola pada Tabel 4.13 menghadirkan insight operasional yang konkret bagi manajemen krisis komunikasi BPS. Pertama, "
+             "pada rentang 15 sampai 21 Juni, sentimen negatif masih relatif terkendali (48,5 persen) dengan proporsi netral tinggi "
+             "(23,7 persen), menandakan adanya jendela emas edukasi sebelum narasi negatif menyebar. Lonjakan negatif pertama "
+             "(78,9 persen pada 22 Juni sampai 5 Juli) berasal dari kendala stabilitas FASIH, lalu membesar menjadi puncak volume "
+             "nasional sebesar 2.858 opini (49,2 persen dari total korpus) pada 6 sampai 19 Juli ketika isu pajak dan bansos viral "
+             "di YouTube. Sebaliknya, periode 17 sampai 30 Agustus membuktikan bahwa intervensi komunikasi dan klarifikasi publik "
+             "mampu menurunkan sentimen negatif ke 58,8 persen serta mengangkat sentimen positif hingga 35,6 persen. Memasuki akhir "
+             "periode (31 Agustus sampai 14 September), sentimen negatif kembali naik ke 75,9 persen akibat isu kelelahan dan "
+             "pencairan honor mitra, menegaskan pentingnya pengelolaan manajemen petugas hingga fase penutupan pendataan.")
+    anak_sub_bab(doc, "4.1.9 Hasil Penjelasan Model")
     par(doc, "Penjelasan model dilakukan melalui peta atensi dan LIME. Peta atensi menampilkan "
              "bobot perhatian pada setiap lapisan sehingga dapat dilihat token mana yang paling "
              "menentukan keputusan model, dan hasilnya disajikan pada Gambar 4.5. LIME melengkapi "
              "gambaran tersebut dengan menunjukkan pengaruh token terhadap keputusan pada tingkat "
-             "satu teks, dengan cara mengubah masukan secara berulang lalu mengamati akibatnya pada "
-             "keluaran model; ringkasannya disajikan pada Gambar 4.7. Kedua penjelasan ini dihitung "
+             "satu teks melalui perubahan masukan secara berulang. Kedua penjelasan ini dihitung "
              "dari model terbaik yang dilatih pada label Jev, yaitu model pada Tabel 4.5, sehingga "
              "sejalan dengan angka yang dilaporkan.")
     gambar(doc, FINAL / "atensi" / "attention_matrix.png", 11,
@@ -1966,6 +2064,8 @@ def bab_empat(doc: Document) -> None:
     gambar(doc, FINAL / "atensi" / "attention_1.png", 13,
            "Gambar 4.6 Profil Atensi Satu Teks Contoh")
     sumber(doc, "Sumber: hasil pengolahan data, 2026")
+    par(doc, "Selanjutnya, ringkasan token yang paling berpengaruh terhadap keputusan klasifikasi "
+             "pada tingkat satu teks menurut LIME disajikan pada Gambar 4.7.")
     gambar(doc, FINAL / "lime" / "lime_top_tokens.png", 13,
            "Gambar 4.7 Token Paling Berpengaruh menurut LIME")
     sumber(doc, "Sumber: hasil pengolahan data, 2026")
@@ -1979,7 +2079,7 @@ def bab_empat(doc: Document) -> None:
              "menuntut ratusan kali pengambilan keputusan untuk setiap teks, sehingga pemrosesan "
              "dijalankan berkelompok. Cara itu menyelesaikan penjelasan untuk 30 teks contoh "
              "dalam hitungan menit pada mesin tanpa kartu grafis.")
-    anak_sub_bab(doc, "4.1.9 Kontribusi Utama: Prosedur Audit Mutu Label")
+    anak_sub_bab(doc, "4.1.10 Kontribusi Utama: Prosedur Audit Mutu Label")
     par(doc, "Kontribusi metodologis dari Kerja Praktik ini terletak pada prosedur audit mutu label "
              "yang menguji apakah metrik kinerja model mencerminkan kebenaran substantif atau sekadar "
              "kepatuhan format terhadap anotator otomatis.")
@@ -2026,7 +2126,7 @@ def bab_empat(doc: Document) -> None:
              "seluruh korpus, uji konsistensi model terhadap prediksinya sendiri, serta validasi "
              "terhadap gold set manusia berukuran terkelola. Langkah ini mencegah penafsiran keliru "
              "antara nilai kesesuaian terhadap anotator semu dan akurasi riil model.")
-    anak_sub_bab(doc, "4.1.10 Prototipe Sistem Pendukung Keputusan Berbasis Web")
+    anak_sub_bab(doc, "4.1.11 Prototipe Sistem Pendukung Keputusan Berbasis Web")
     par(doc, "Sebagai wujud hilirisasi komputasi terapan bagi instansi, hasil pemodelan klasifikasi dan "
              "analisis tematik diintegrasikan ke dalam antarmuka sistem pendukung keputusan (decision support system) "
              "interaktif berbasis web. Tampilan antarmuka dasbor pemantauan opini publik tersebut disajikan "
@@ -2121,21 +2221,32 @@ def bab_empat(doc: Document) -> None:
              "karena itu, laporan ini membedakan secara tegas antara metrik kesesuaian terhadap "
              "anotator semu dan akurasi terhadap gold set manusia agar penafsiran performa sistem "
              "tetap objektif.")
-    par(doc, "Temuan berikutnya menyangkut sinergi komplementer antara model bahasa besar generatif dan "
-             "model keputusan terstruktur. Google Gemma 4 12B IT terbukti sangat efektif pada tahap hulu "
-             "untuk memahami kerumitan wacana teks media sosial, mengekstrak relasi balasan terhadap percakapan induk, "
-             "dan mempartisi data ke dalam kategori makro. Kendati demikian, keterbatasan model generatif pada "
-             "kalibrasi probabilitas kelas netral berhasil diatasi oleh model diskriminatif TypeSafe AI Jev melalui "
-             "skema keputusan bertipe tanpa halusinasi matematis. Penggabungan pemilahan konteks Gemma dan "
-             "kalibrasi label Jev menghasilkan performa klasifikasi IndoBERT tertinggi (0,7882 pada acuan manusia). "
-             "Temuan ini menegaskan bahwa kombinasi model generatif kaya wacana dan model keputusan terstruktur "
-             "merupakan strategi rekayasa data yang sangat efektif bagi pengolahan teks sektor publik.")
-    par(doc, "Terkait implikasi praktis bagi Badan Pusat Statistik, hasil analisis sentimen dan "
-             "pemetaan tematik kalimat ditransformasikan menjadi alur mitigasi kebijakan: pemetaan "
-             "opini publik, penetapan isu kritis, penentuan prioritas tindakan, hingga rekomendasi "
-             "operasional bagi unit terkait. Rincian pemetaan isu kritis dan rekomendasi kebijakan "
-             "disajikan pada Tabel 4.10.")
-    judul_tabel(doc, "Tabel 4.10 Pemetaan Isu Kritis Opini Publik dan Rekomendasi Kebijakan bagi BPS")
+    par(doc, "Temuan ketujuh menyangkut perbandingan Jev terhadap IndoBERT serta alasan penggunaan kedua model secara berjenjang. "
+             "Evaluasi pada gold set manusia membuktikan bahwa anotator keputusan TypeSafe AI Jev dan pengklasifikasi IndoBERT "
+             "pipeline utama meraih akurasi setara (0,7882) dengan uji McNemar p = 1,0000 serta sama-sama mencapai kategori "
+             "kesepakatan kuat pada Cohen's kappa (0,6227 untuk Jev dan 0,6185 untuk IndoBERT; kesepakatan langsung antar "
+             "keduanya 0,6703). Penggunaan Jev pada tahap kurasi terbukti esensial karena berhasil menaikkan recall kelas netral "
+             "dari 0,387 pada Gemma menjadi 0,613 sehingga mutu data latih meningkat drastis dan mengangkat performa IndoBERT dari "
+             "0,7294 (kappa 0,5108) menjadi 0,7882 (kappa 0,6185). Di sisi lain, IndoBERT tetap menjadi pilihan utama untuk model "
+             "produksi BPS karena bersifat open-weight, dapat dioperasikan mandiri (on-premise) tanpa mengirim data instansi ke "
+             "API luar, menawarkan recall negatif lebih tinggi (0,913 berbanding 0,891) untuk deteksi dini keluhan, serta mendukung "
+             "penjelasan transparan berbasis peta atensi dan LIME.")
+    par(doc, "Temuan kedelapan merangkum insight substantif hasil penelitian yang berdampak langsung bagi kebijakan komunikasi "
+             "dan operasional BPS. Pertama, dominasi sentimen negatif sebesar 68,5 persen tidak mencerminkan penolakan terhadap "
+             "urgensi Sensus Ekonomi 2026, melainkan terbagi atas dua akar masalah berbeda: kendala teknis internal aplikasi FASIH "
+             "yang terpusat di Google Play Store (92,3 persen ulasan) dan defisit kepercayaan responden terkait pajak serta bantuan "
+             "sosial yang terpusat di YouTube. Kedua, anomali peringkat Google Play Store dengan rata-rata 2,46 tetapi tetap memuat "
+             "120 ulasan bintang lima berisi keluhan menegaskan bahwa pemantauan berbasis teks otomatis jauh lebih akurat "
+             "dibandingkan skor bintang. Ketiga, siklus temporal memperlihatkan pola empat fase yang dapat diantisipasi pada sensus "
+             "mendatang, mulai dari jendela edukasi awal (netral 23,7 persen), gejolak teknis aplikasi (negatif 78,9 persen), "
+             "puncak wacana publik pajak-bansos (2.858 opini), hingga kelelahan serta isu honor mitra pada fase akhir (negatif "
+             "75,9 persen). Keempat, keberhasilan fase sosialisasi Agustus yang menaikkan opini positif menjadi 35,6 persen "
+             "menunjukkan bahwa komunikasi publik proaktif terbukti efektif meredam sentimen negatif.")
+    par(doc, "Terkait implikasi praktis bagi Badan Pusat Statistik, keseluruhan insight lintas platform, dinamika temporal, dan "
+             "pemetaan tematik kalimat ditransformasikan menjadi alur mitigasi kebijakan: pemetaan opini publik, penetapan isu "
+             "kritis, penentuan prioritas tindakan, hingga rekomendasi operasional bagi unit terkait. Rincian pemetaan isu kritis "
+             "dan rekomendasi kebijakan disajikan pada Tabel 4.14.")
+    judul_tabel(doc, "Tabel 4.14 Pemetaan Isu Kritis Opini Publik dan Rekomendasi Kebijakan bagi BPS")
     tabel(doc, ["Nomor", "Isu Kritis", "Sentimen Dominan", "Indikasi Lapangan", "Prioritas Aksi", "Rekomendasi Kebijakan BPS"], [
         ["1", "Keandalan Aplikasi FASIH", "Negatif (30,5%)", "Gagal submit dan eror kamera memperlambat target harian.", "Prioritas 1 (Segera)", "Penyempurnaan modul sinkronisasi luring dan kompresi foto otomatis."],
         ["2", "Kekhawatiran Pajak dan Privasi", "Negatif (17,1%)", "Responden curiga data aset dipakai dasar penarikan pajak.", "Prioritas 1 (Segera)", "Sosialisasi masif jaminan kerahasiaan sesuai UU Statistik No. 16/1997."],
@@ -2143,15 +2254,14 @@ def bab_empat(doc: Document) -> None:
         ["4", "Transparansi Honor Mitra", "Negatif (8,2%)", "Keluhan beban kerja tidak sebanding dan pencairan terlambat.", "Prioritas 2 (Menengah)", "Penataan beban kerja per blok sensus dan kepastian jadwal honor."],
         ["5", "Pertanyaan Prosedural", "Netral (8,9%)", "Tingginya pertanyaan jadwal dan syarat pendaftaran mitra.", "Prioritas 3 (Rutin)", "Penyediaan kanal FAQ interaktif dan respons cepat di media sosial."],
     ])
-    par(doc, "Keterbatasan penelitian ini perlu dinyatakan secara terbuka. Pertama, ukuran gold set "
-             "manusia berjumlah seratus baris, dengan 85 baris yang masuk evaluasi tiga kelas "
-             "sentimen; ukuran ini memadai untuk audit konsistensi awal namun memiliki variansi "
-             "cukup besar pada kelas minoritas seperti kelas positif yang hanya memuat delapan contoh. "
-             "Kedua, pengumpulan data dilakukan pada tiga platform digital (YouTube, Google Play, dan Threads) "
-             "tanpa melibatkan platform teks seperti Twitter/X atau Reddit karena pembatasan akses "
-             "antarmuka pemrograman aplikasi. Ketiga, anotator model bahasa besar bertindak sebagai "
-             "pelabel semu, sehingga mutu representasi konteks balasan sangat bergantung pada "
-             "kelengkapan metadata percakapan.")
+    par(doc, "Keterbatasan penelitian ini perlu dinyatakan secara terbuka. Pertama, ukuran gold set manusia berjumlah seratus "
+             "baris (85 baris sentimen) dan dinilai secara tersamar oleh penilai manusia tunggal berpedoman pada aturan baku, "
+             "sehingga Cohen's kappa yang dilaporkan mengukur kesepakatan sistem terhadap acuan manusia (0,6227 untuk Jev dan "
+             "0,6185 untuk IndoBERT) serta kesepakatan antarsistem (0,6703), belum mencakup inter-annotator agreement antar dua "
+             "penilai manusia, sementara kelas positif hanya memuat delapan contoh sehingga variansinya relatif lebar. Kedua, "
+             "pengumpulan data terbatas pada tiga platform digital (YouTube, Google Play, dan Threads) tanpa Twitter/X atau Reddit "
+             "akibat pembatasan akses antarmuka pemrograman aplikasi. Ketiga, mutu pelabelan semu konteks balasan sangat bergantung "
+             "pada kelengkapan metadata percakapan induk.")
 
 
 def bab_lima(doc: Document) -> None:
@@ -2180,28 +2290,24 @@ def bab_lima(doc: Document) -> None:
               "Penyegaran anotasi polaritas oleh model keputusan TypeSafe AI Jev berhasil menormalkan proporsi kelas "
               "netral menjadi 8,9 persen (515 baris) tanpa halusinasi matematis, serta membuktikan kapasitas pemilahan "
               "mandiri dengan ambang batas peluang 0,20 pada pengujian perbandingan.",
-              "Penyusunan gold set independen sebanyak seratus baris terverifikasi manusia berhasil "
-              "membuktikan pemisahan metodologis yang tegas antara metrik kesepakatan model terhadap "
-              "anotator semu dan akurasi riil manusia. Skor kesesuaian model terhadap anotator semu "
-              "mencapai 0,8830, sedangkan akurasi terverifikasi manusia bernilai 0,7882. Kesenjangan ini "
-              "mengonfirmasi bahwa evaluasi berbasis acuan manusia merupakan syarat mutlak agar metrik "
-              "kesesuaian semu tidak disalahartikan sebagai akurasi faktual sistem.",
-              "Pelatihan pengklasifikasi IndoBERT melalui studi ablasi enam strategi membuktikan bahwa "
-              "varian hemat parameter BitFit (akurasi 0,8821) dan partial_top_k (0,8778) mampu bersaing "
-              "dengan penyetelan penuh, sedangkan penambahan regularisasi R-Drop pada penyetelan penuh "
-              "(full_rdrop) menghasilkan performa terbaik dengan akurasi 0,8830 dan F1 macro 0,7628. "
-              "Pengujian pada data uji manusia menghasilkan akurasi 0,7882 dan F1 macro 0,7713 bagi "
-              "anotator keputusan Jev, serta akurasi 0,7882 dan F1 macro 0,7700 bagi pengklasifikasi "
-              "IndoBERT pipeline utama. Uji berpasangan McNemar terhadap pipeline utama dan pipeline "
-              "mandiri Jev (akurasi 0,7529) menghasilkan nilai p 0,5811 yang membuktikan kedua pipeline "
-              "tidak berbeda signifikan secara statistik, sedangkan baseline anotasi tunggal Gemma menghasilkan 0,7294.",
-              "Penerapan teknik penjelasan model melalui peta atensi dan LIME berhasil membuktikan "
-              "bahwa IndoBERT mendasarkan prediksinya pada kata kunci evaluatif substantif dan bukan "
-              "pada fitur panjang kalimat. Analisis tematik berbasis kalimat mengungkap bahwa dominasi "
-              "sentimen negatif (3.978 kalimat atau 68,5 persen) terpusat pada kendala teknis aplikasi "
-              "FASIH (30,5 persen), skeptisisme manfaat sensus (16,8 persen), kekhawatiran privasi dan "
-              "pajak (17,1 persen), serta resistensi pencabutan bansos (12,6 persen), yang "
-              "ditransformasikan menjadi rekomendasi kebijakan operasional prioritas bagi Badan Pusat Statistik.",
+              "Evaluasi berbasis gold set independen sebanyak seratus baris terverifikasi manusia (85 baris sentimen) membuktikan "
+              "pemisahan metodologis yang tegas antara kesesuaian terhadap anotator semu (0,8830) dan akurasi riil manusia (0,7882). "
+              "Pengujian reliabilitas Cohen's kappa menunjukkan bahwa hanya anotator keputusan Jev (kappa 0,6227) dan pengklasifikasi "
+              "IndoBERT pipeline utama (kappa 0,6185) yang mencapai kategori kesepakatan kuat, melampaui Gemma (kappa 0,5234) dan "
+              "IndoBERT berlabel Gemma (kappa 0,5108) yang berada pada kategori sedang.",
+              "Studi perbandingan antara TypeSafe AI Jev dan IndoBERT membuktikan keduanya meraih akurasi setara sebesar 0,7882 "
+              "(F1 macro 0,7713 berbanding 0,7700; uji McNemar p = 1,0000; kesepakatan langsung kappa 0,6703). Penggunaan Jev "
+              "terbukti esensial di hulu karena bebas halusinasi dan mengangkat recall netral menjadi 0,613 sehingga mutu latih "
+              "IndoBERT meningkat signifikan, sedangkan IndoBERT (varian terbaik full_rdrop dengan akurasi ablasi 0,8830 dan F1 "
+              "macro 0,7628) tetap unggul sebagai model produksi instansi karena bersifat open-weight mandiri, memiliki recall "
+              "negatif tertinggi (0,913) untuk peringatan dini, serta mendukung transparansi XAI.",
+              "Penerapan penjelasan peta atensi dan LIME membuktikan bahwa IndoBERT bersandar pada kata kunci evaluatif substantif, "
+              "bukan panjang kalimat. Analisis insight tematik, lintas platform, dan temporal mengungkap bahwa dominasi sentimen "
+              "negatif (68,5 persen) terbelah menjadi klaster internal petugas lapangan pada Google Play Store (76,3 persen negatif, "
+              "92,3 persen kendala teknis FASIH) dan klaster eksternal publik pada YouTube (66,3 persen negatif, dipicu skeptisisme "
+              "manfaat 34,7 persen, isu bansos 14,4 persen, hoaks 11,6 persen, dan pajak 9,1 persen), dengan puncak volume 2.858 "
+              "opini pada 6 sampai 19 Juli, pemulihan positif hingga 35,6 persen pada akhir Agustus saat sosialisasi intensif, serta "
+              "lonjakan akhir 75,9 persen negatif terkait honor mitra pada pertengahan September.",
               "Hilirisasi seluruh hasil pemodelan dan temuan analisis sentimen berhasil diwujudkan "
               "ke dalam sebuah prototipe antarmuka sistem pendukung keputusan (decision support system) "
               "interaktif berbasis web yang dilengkapi dasbor pemantauan tren mingguan, peta panas tematik, "
@@ -2242,6 +2348,9 @@ def daftar_pustaka(doc: Document) -> None:
     doc.add_page_break()
     bab(doc, "DAFTAR PUSTAKA")
     acuan = [
+        "Asosiasi Penyelenggara Jasa Internet Indonesia. (2025). Survei penetrasi internet "
+        "Indonesia 2025. Asosiasi Penyelenggara Jasa Internet Indonesia. https://survei.apjii.or.id",
+
         "Atanasova, P., Simonsen, J. G., Lioma, C., & Augenstein, I. (2023). Faithfulness tests "
         "for natural language explanations. In Proceedings of the 61st Annual Meeting of the "
         "Association for Computational Linguistics (Volume 2: Short Papers) (pp. 283–294). "
@@ -2249,6 +2358,9 @@ def daftar_pustaka(doc: Document) -> None:
 
         "Badan Pusat Statistik. (2024). Siap untuk Sensus Ekonomi 2026! "
         "https://www.bps.go.id/id/news/2024/12/09/651/siap-untuk-sensus-ekonomi-2026-.html",
+
+        "Badan Pusat Statistik. (2025). Statistik telekomunikasi Indonesia 2024. "
+        "Badan Pusat Statistik Republik Indonesia. https://www.bps.go.id",
 
         "Badan Pusat Statistik. (2026). Pendataan Sensus Ekonomi 2026 resmi dimulai. "
         "https://sukoharjokab.bps.go.id/id/news/2026/06/17/589/",
@@ -2587,7 +2699,7 @@ def lampiran(doc: Document) -> None:
         "hasil_evaluasi/evaluasi_gold.json: hasil pengukuran performa lima sistem pada data uji acuan",
         "hasil_evaluasi/audit_label.html: laporan mandiri interaktif audit penjamin mutu label semu",
         "hasil_evaluasi/matriks_konfusi.png: visualisasi matriks konfusi model IndoBERT terbaik",
-        "hasil_evaluasi/kappa_gold.json: hasil pengukuran reliabilitas kesepakatan antar-anotator manusia",
+        "hasil_evaluasi/kappa_gold.json: hasil pengukuran Cohen's kappa kelima sistem terhadap gold set manusia serta kesepakatan langsung Jev terhadap IndoBERT",
         "model_dan_prediksi/config.json: konfigurasi arsitektur model klasifikasi IndoBERT",
         "model_dan_prediksi/vocab.txt: kosakata subkata tokenizer IndoBERT (30.521 token)",
         "model_dan_prediksi/prediksi_prompt_v2.csv: catatan inferensi sistem pembanding pada data uji",

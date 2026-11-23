@@ -50,43 +50,67 @@ SEMUA = ("negatif", "netral", "positif", "tidak_relevan")
 # tidak ditemukan dilewati dengan catatan, bukan digagalkan.
 PASANGAN_TETAP = [
     {
+        "id": "jev_vs_gold_uji",
+        "nama": "Anotator Keputusan Jev (v4b) terhadap Gold Set Manusia (Ronde 3)",
+        "a": "final/prediksi_uji_jev_v4b.csv", "kolom_a": "label",
+        "b": "final/gold_uji.csv", "kolom_b": "label_manusia",
+        "catatan": "Evaluasi kanonik pada 100 baris data uji manusia tunggal (85 baris sentimen; kappa=0,6227 kuat).",
+    },
+    {
+        "id": "indobert_jev_vs_gold_uji",
+        "nama": "IndoBERT (Pipeline Utama Gemma-Jev) terhadap Gold Set Manusia (Ronde 3)",
+        "a": "final/prediksi_uji_indobert_jev.csv", "kolom_a": "label",
+        "b": "final/gold_uji.csv", "kolom_b": "label_manusia",
+        "catatan": "Evaluasi kanonik model produksi IndoBERT R-Drop pada 100 baris data uji manusia (85 sentimen; kappa=0,6185 kuat).",
+    },
+    {
+        "id": "indobert_jevlangsung_vs_gold_uji",
+        "nama": "IndoBERT (Pipeline Mandiri Jev) terhadap Gold Set Manusia (Ronde 3)",
+        "a": "final/prediksi_uji_indobert_jevlangsung.csv", "kolom_a": "label",
+        "b": "final/gold_uji.csv", "kolom_b": "label_manusia",
+        "catatan": "Evaluasi varian pembanding IndoBERT pipeline mandiri Jev (85 sentimen; kappa=0,5384 sedang).",
+    },
+    {
+        "id": "gemma_v2_vs_gold_uji",
+        "nama": "Anotator LLM Gemma (Prompt v2) terhadap Gold Set Manusia (Ronde 3)",
+        "a": "final/prediksi_uji_prompt_v2.csv", "kolom_a": "label",
+        "b": "final/gold_uji.csv", "kolom_b": "label_manusia",
+        "catatan": "Evaluasi baseline anotator LLM generatif Gemma 4 12B (85 sentimen; kappa=0,5234 sedang).",
+    },
+    {
+        "id": "indobert_gemma_vs_gold_uji",
+        "nama": "IndoBERT (Baseline Anotasi Tunggal Gemma) terhadap Gold Set Manusia (Ronde 3)",
+        "a": "final/prediksi_uji_indobert_gemma.csv", "kolom_a": "label",
+        "b": "final/gold_uji.csv", "kolom_b": "label_manusia",
+        "catatan": "Evaluasi baseline IndoBERT berlabel awal Gemma (85 sentimen; kappa=0,5108 sedang).",
+    },
+    {
+        "id": "jev_vs_indobert_utama",
+        "nama": "Perbandingan Langsung Jev (v4b) terhadap IndoBERT (Pipeline Utama Gemma-Jev)",
+        "a": "final/prediksi_uji_jev_v4b.csv", "kolom_a": "label",
+        "b": "final/prediksi_uji_indobert_jev.csv", "kolom_b": "label",
+        "catatan": "Mengukur kesepakatan langsung (teacher-student fidelity) Jev vs IndoBERT (n=100 kappa=0,6591; n=85 kappa=0,6703 kuat).",
+    },
+    {
         "id": "v2_vs_manusia",
-        "nama": "Skema anotasi awal terhadap penilaian manusia",
+        "nama": "[Arsip Ronde 1] Skema anotasi awal terhadap penilaian manusia",
         "a": "final/prediksi_prompt_v2.csv", "kolom_a": "label",
         "b": "final/gold_manusia.csv", "kolom_b": "label_manusia",
-        "catatan": "Seratus baris gold ronde pertama yang ditarik berlapis dan "
-                   "tersamar. Pasangan inilah yang menghasilkan akurasi 0,7391.",
-    },
-    {
-        "id": "v4_vs_manusia",
-        "nama": "Skema anotasi perbaikan terhadap penilaian manusia",
-        "a": "final/prediksi_prompt_v4.csv", "kolom_a": "label",
-        "b": "final/gold_manusia.csv", "kolom_b": "label_manusia",
-        "catatan": "Kandidat pengganti yang tidak dipakai karena perbedaannya "
-                   "terhadap skema awal belum nyata secara statistik.",
-    },
-    {
-        "id": "v5_vs_manusia",
-        "nama": "Skema anotasi bernalar terhadap penilaian manusia",
-        "a": "final/prediksi_prompt_v5.csv", "kolom_a": "label",
-        "b": "final/gold_manusia.csv", "kolom_b": "label_manusia",
-        "catatan": "Skema yang menuntut penalaran ditulis sebelum sentimen ditetapkan.",
+        "catatan": "Arsip seratus baris gold ronde pertama yang ditarik berlapis dan tersamar.",
     },
     {
         "id": "deepseek_vs_manusia",
-        "nama": "Anotator keluarga lain terhadap penilaian manusia",
+        "nama": "[Arsip Ronde 1] Anotator keluarga lain terhadap penilaian manusia",
         "a": "final/prediksi_deepseek.csv", "kolom_a": "label",
         "b": "final/gold_manusia.csv", "kolom_b": "label_manusia",
-        "catatan": "Pembanding dari keluarga model berbeda, diuji pada gold yang sama.",
+        "catatan": "Arsip pembanding dari keluarga model berbeda pada gold ronde pertama.",
     },
     {
         "id": "model_vs_anotator2",
-        "nama": "Usulan model terhadap penilai kedua pada ronde kedua",
+        "nama": "[Arsip Ronde 2] Usulan model terhadap penilai kedua pada ronde kedua",
         "a": "final/gold_kandidat_ronde2.csv", "kolom_a": "label_sementara",
         "b": "final/gold_anotator2_ronde2.csv", "kolom_b": "label",
-        "catatan": "Seratus baris ini sengaja ditarik dari keyakinan model terendah, "
-                   "sehingga memang baris tersulit. Angkanya tidak sebanding dengan "
-                   "angka pada seratus baris acak berlapis.",
+        "catatan": "Arsip seratus baris keyakinan terendah pada ronde kedua.",
     },
 ]
 
