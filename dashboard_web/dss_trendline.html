@@ -954,6 +954,97 @@ body {
   .grid-2col { grid-template-columns: 1fr; }
   .grid-3col { grid-template-columns: 1fr; }
   .grid-tri-model { grid-template-columns: 1fr; }
+  .se2026-intro-body { grid-template-columns: 1fr; }
+}
+
+/* Zone 0: Pengantar Kegiatan Sensus Ekonomi 2026 */
+.se2026-intro-card {
+  background: linear-gradient(135deg, #ffffff 0%, var(--se-amber-50) 100%);
+  border: 1px solid var(--border-brand);
+  border-left: 4px solid var(--se-amber-600);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.se2026-intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.se2026-intro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--bps-navy-900);
+  letter-spacing: -0.01em;
+}
+
+.se2026-intro-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--se-amber-700);
+  background: var(--se-amber-100);
+  border: 1px solid var(--border-brand);
+  padding: 2px 9px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.se2026-intro-body {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.se2026-intro-text {
+  font-size: 13px;
+  color: var(--text-main);
+  line-height: 1.62;
+}
+
+.se2026-intro-text strong {
+  color: var(--bps-navy-900);
+}
+
+.se2026-intro-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.se2026-fact-chip {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.se2026-fact-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.se2026-fact-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bps-navy-900);
+  margin-top: 2px;
 }
 </style>
 </head>
@@ -985,6 +1076,40 @@ body {
 </header>
 
 <div class="dss-dashboard">
+
+  <!-- Zone 0: Pengantar Kegiatan Sensus Ekonomi 2026 -->
+  <section class="se2026-intro-card" aria-label="Pengantar Kegiatan Sensus Ekonomi 2026">
+    <div class="se2026-intro-top">
+      <div class="se2026-intro-badge">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        Pengantar Kegiatan Sensus Ekonomi 2026 (SE2026)
+      </div>
+      <span class="se2026-intro-pill">Agenda Statistik Nasional 10 Tahunan • UU No. 16/1997</span>
+    </div>
+    <div class="se2026-intro-body">
+      <p class="se2026-intro-text">
+        <strong>Sensus Ekonomi 2026 (SE2026)</strong> merupakan kegiatan pendataan menyeluruh sepuluh tahunan yang diselenggarakan oleh <strong>Badan Pusat Statistik (BPS)</strong> untuk memotret struktur, persebaran, dan karakteristik seluruh aktivitas usaha <strong>non-pertanian</strong> di Indonesia—mulai dari usaha mikro dan kecil hingga usaha menengah dan besar—sebagai landasan perumusan kebijakan ekonomi nasional maupun daerah. Pendataan lapangan dilaksanakan serentak mulai <strong>15 Juni 2026</strong>, termasuk oleh <strong>BPS Kabupaten Sukoharjo</strong>, dengan mengerahkan Petugas Pendata Lapangan (PPL) dan Petugas Pemeriksa Lapangan (PML) menggunakan moda digital <em>Computer-Assisted Personal Interviewing</em> (CAPI) berbasis aplikasi <strong>Fasih BPS</strong>. Dasbor ini dirancang sebagai instrumen pendukung keputusan untuk memantau persepsi publik, kendala operasional aplikasi, serta prioritas mitigasi komunikasi secara objektif.
+      </p>
+      <div class="se2026-intro-facts">
+        <div class="se2026-fact-chip">
+          <span class="se2026-fact-label">Cakupan Pendataan</span>
+          <span class="se2026-fact-val">Seluruh Usaha Non-Pertanian</span>
+        </div>
+        <div class="se2026-fact-chip">
+          <span class="se2026-fact-label">Moda Lapangan</span>
+          <span class="se2026-fact-val">CAPI Aplikasi Fasih BPS</span>
+        </div>
+        <div class="se2026-fact-chip">
+          <span class="se2026-fact-label">Basis Historis SE2016</span>
+          <span class="se2026-fact-val">26,7 Juta RI · 95.014 Sukoharjo</span>
+        </div>
+        <div class="se2026-fact-chip">
+          <span class="se2026-fact-label">Jaminan Data</span>
+          <span class="se2026-fact-val">Rahasia (UU Statistik No. 16/1997)</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Zone 1: Executive Telemetry Cockpit -->
   <section class="cockpit-grid" aria-label="Ringkasan Eksekutif Telemetri Sentimen">
