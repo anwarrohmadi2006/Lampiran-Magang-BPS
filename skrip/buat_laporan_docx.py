@@ -2177,6 +2177,20 @@ def bab_empat(doc: Document) -> None:
              "membuktikan bahwa luaran Kerja Praktik tidak berhenti pada pembuktian metrik komputasi di lingkungan "
              "pengujian semata, melainkan terwujud menjadi instrumen analitik terapan yang siap mendukung respons "
              "komunikasi publik instansi.")
+    par(doc, "Prototipe dasbor yang telah diterapkan secara daring selanjutnya ditinjau langsung oleh Pembimbing Lapangan "
+             "Badan Pusat Statistik Kabupaten Sukoharjo, Kurnia Lutfi Astuti, S.Si., M.M., guna mengevaluasi kesesuaian "
+             "informasi, keterbacaan penyajian, serta kemanfaatannya bagi operasional instansi. Berdasarkan hasil peninjauan "
+             "tersebut, penyajian indikator sentimen, tren temporal, dan matriks rekomendasi dinilai telah lengkap serta "
+             "bermanfaat bagi BPS Kabupaten Sukoharjo, disertai satu saran penyempurnaan agar ditambahkan pengantar singkat "
+             "mengenai kegiatan Sensus Ekonomi 2026 pada bagian awal dasbor. Menindaklanjuti masukan tersebut, dilakukan "
+             "pembaruan antarmuka dasbor yang perbandingannya sebelum dan sesudah penyempurnaan dirangkum pada Tabel 4.14.")
+    judul_tabel(doc, "Tabel 4.14 Perbandingan Antarmuka Dasbor DSS Sebelum dan Sesudah Pembaruan Berdasarkan Masukan Pembimbing Lapangan BPS")
+    tabel(doc, ["Aspek Antarmuka", "Kondisi Sebelum Pembaruan", "Kondisi Sesudah Pembaruan"], [
+        ["Struktur Pembuka Halaman", "Langsung menampilkan pita KPI volume opini (8.352 baris) di bawah tajuk tanpa uraian konteks kegiatan sensus", "Menambahkan panel Pengantar Kegiatan Sensus Ekonomi 2026 (Zone 0) tepat di bawah tajuk sebelum pita KPI"],
+        ["Konteks Kebijakan dan Cakupan", "Tidak mencantumkan landasan hukum maupun definisi cakupan usaha non-pertanian pada halaman utama dasbor", "Menjelaskan agenda sepuluh tahunan BPS sesuai UU Nomor 16 Tahun 1997 tentang Statistik, cakupan usaha non-pertanian, serta jadwal serentak 15 Juni 2026"],
+        ["Informasi Operasional dan Fakta Ringkas", "Hanya menampilkan angka korpus media sosial tanpa ringkasan fakta historis dan moda pendataan lapangan", "Menyertakan empat kartu fakta ringkas: cakupan usaha non-pertanian, moda CAPI aplikasi Fasih BPS oleh PPL dan PML, basis SE2016 (26,7 juta nasional dan 95.014 Sukoharjo), serta jaminan kerahasiaan data"],
+        ["Keterpahaman bagi Pengguna Baru", "Pembaca eksternal atau pimpinan lintas seksi perlu memahami konteks SE2026 secara terpisah sebelum membaca grafik", "Pengguna langsung memperoleh konteks program Sensus Ekonomi 2026 dan tujuan pemantauan sentimen dalam satu layar pembuka yang selaras tema BPS"],
+    ], sumber_teks="Sumber: hasil pengembangan dan evaluasi sistem, 2026")
     sub_bab(doc, "Pembahasan", numid_b4)
     par(doc, "Temuan pertama yang perlu dibahas adalah kedudukan label otomatis. Prosedur pelabelan "
              "yang dipakai pada penelitian ini menghasilkan keluaran yang patuh format, dengan "
@@ -2245,8 +2259,8 @@ def bab_empat(doc: Document) -> None:
     par(doc, "Terkait implikasi praktis bagi Badan Pusat Statistik, keseluruhan insight lintas platform, dinamika temporal, dan "
              "pemetaan tematik kalimat ditransformasikan menjadi alur mitigasi kebijakan: pemetaan opini publik, penetapan isu "
              "kritis, penentuan prioritas tindakan, hingga rekomendasi operasional bagi unit terkait. Rincian pemetaan isu kritis "
-             "dan rekomendasi kebijakan disajikan pada Tabel 4.14.")
-    judul_tabel(doc, "Tabel 4.14 Pemetaan Isu Kritis Opini Publik dan Rekomendasi Kebijakan bagi BPS")
+             "dan rekomendasi kebijakan disajikan pada Tabel 4.15.")
+    judul_tabel(doc, "Tabel 4.15 Pemetaan Isu Kritis Opini Publik dan Rekomendasi Kebijakan bagi BPS")
     tabel(doc, ["Nomor", "Isu Kritis", "Sentimen Dominan", "Indikasi Lapangan", "Prioritas Aksi", "Rekomendasi Kebijakan BPS"], [
         ["1", "Keandalan Aplikasi FASIH", "Negatif (30,5%)", "Gagal submit dan eror kamera memperlambat target harian.", "Prioritas 1 (Segera)", "Penyempurnaan modul sinkronisasi luring dan kompresi foto otomatis."],
         ["2", "Kekhawatiran Pajak dan Privasi", "Negatif (17,1%)", "Responden curiga data aset dipakai dasar penarikan pajak.", "Prioritas 1 (Segera)", "Sosialisasi masif jaminan kerahasiaan sesuai UU Statistik No. 16/1997."],
